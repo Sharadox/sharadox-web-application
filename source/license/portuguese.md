@@ -1,6 +1,6 @@
-# Licença Sharadox de Código Verificável
+# Licença de Código Verificável Sharadox
 
-Versão 0.2.0
+Versão 0.3.0
 
 O texto em língua portuguesa é o único texto original e vinculativo desta licença. A tradução para inglês existe apenas por conveniência; em caso de divergência prevalece o texto em português.
 
@@ -84,6 +84,6 @@ Coloque na raiz da Obra um ficheiro `LICENSE.md` com o Aviso, preenchendo o ano 
 
 ```
 Direitos de autor © <ano> <titular>. Todos os direitos reservados.
-Código publicado ao abrigo da Licença Sharadox de Código Verificável, versão 0.2.0.
+Código publicado ao abrigo da Licença de Código Verificável Sharadox, versão 0.3.0.
 https://github.com/Sharadox/sharadox-verifiable-source-license
 ```
