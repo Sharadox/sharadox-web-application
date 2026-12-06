@@ -6,10 +6,10 @@ Built on the Sharadox engineering standard (see `template-web-application`): Typ
 
 ## Structure
 
-This application is thin: routes (`src/app`), global styles (`src/style/global`), configuration, the contact form's server action (`src/action/send-contact`) and the globe land-points generator (`src/script/globe-points`). Everything the site is made of lives in [`@sharadox/sharadox-web-library`](https://github.com/Sharadox/sharadox-web-library); generic pieces come from [`@sharadox/web-library`](https://github.com/Sharadox/web-library) and email from [`@sharadox/email-web-library`](https://github.com/Sharadox/email-web-library).
+This application is thin: routes (`src/app`), global styles (`src/style/global`), configuration, the contact form's server action (`src/action/send-contact`) and its bot protection (`src/instrumentation-client.ts`) and the globe land-points generator (`src/script/globe-points`). Everything the site is made of lives in [`@sharadox/sharadox-web-library`](https://github.com/Sharadox/sharadox-web-library); generic pieces come from [`@sharadox/web-library`](https://github.com/Sharadox/web-library) and email from [`@sharadox/email-web-library`](https://github.com/Sharadox/email-web-library).
 
 - English/Portuguese at `/en` and `/pt`; the interactive WebGL globe's land dots are precomputed into `public/globe/land.bin` by `pnpm globe-points`.
-- Contact form: Amazon SES (SMTP, from contact@web.sharadox.com, the sending subdomain web.sharadox.com) → contact@sharadox.com, with honeypot, fill-time and rate-limit spam checks.
+- Contact form: Amazon SES (SMTP, from contact@web.sharadox.com, the sending subdomain web.sharadox.com) → contact@sharadox.com, with Vercel BotID (free Basic check; `src/instrumentation-client.ts` protects the form's submissions to `/en` and `/pt`), honeypot, fill-time and rate-limit spam checks. Pages stay open to search engines and AI crawlers.
 - Search engines and AI: per-locale metadata, share images, JSON-LD, sitemap, robots, manifest and icons, `/llms.txt` (a plain summary for AI assistants) and `/.well-known/security.txt` (renewed for a year with every build).
 - A cookie panel that only tells: the site keeps just what it needs (language and style), so there is one button (Got It) and the details; the footer's Cookie Preferences reopens it. The footer also links Portugal's complaints book and names the consumer dispute resolution center (CIMAAL).
 
