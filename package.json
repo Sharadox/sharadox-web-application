@@ -64,7 +64,7 @@
       "@parcel/watcher"
     ]
   },
-  "license": "SEE LICENSE IN LICENCA.md",
+  "license": "SEE LICENSE IN LICENSE.md",
   "dependencies": {
     "@sharadox/form-web-library": "^0.8.3",
     "@sharadox/icon-web-library": "^0.6.2",
