@@ -12,10 +12,10 @@ describeSearchEngine({
   structuredDataTypes: ["Organization", "WebSite"],
   pages: [
     { path: "/en", language: "en", heading: "Technologies" },
-    { path: "/pt", language: "pt-PT", heading: "Tecnologias" },
+    { path: "/pt", language: "pt", heading: "Tecnologias" },
     { path: "/en/license", language: "en", heading: "Sharadox Verifiable Source License" },
     { path: "/en/privacy", language: "en", heading: "Privacy Policy" },
-    { path: "/pt/privacy", language: "pt-PT", heading: "Política de Privacidade" },
+    { path: "/pt/privacy", language: "pt", heading: "Política de Privacidade" },
   ],
   routes: [
     "/en/opengraph-image",
