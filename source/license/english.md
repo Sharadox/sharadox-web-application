@@ -1,6 +1,6 @@
 # Sharadox Verifiable Source License
 
-Version 0.2.0
+Version 0.3.0
 
 This English translation is provided for convenience only. The Portuguese text is the only original and binding text of this license; if the two differ, the Portuguese text prevails.
 
@@ -84,6 +84,6 @@ Put at the root of the Work a `LICENSE.md` file with the Notice, filling in the 
 
 ```
 Direitos de autor © <ano> <titular>. Todos os direitos reservados.
-Código publicado ao abrigo da Licença Sharadox de Código Verificável, versão 0.2.0.
+Código publicado ao abrigo da Licença de Código Verificável Sharadox, versão 0.3.0.
 https://github.com/Sharadox/sharadox-verifiable-source-license
 ```
