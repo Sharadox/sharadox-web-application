@@ -14,7 +14,7 @@ test("the portfolio shows Luis Pires Decor with its services and launch day, and
     "Professional Email",
     "PWA",
   ]);
-  await expect(project.getByText("17 November 2026").first()).toBeVisible();
+  await expect(project.getByText("November 17, 2026").first()).toBeVisible();
   // The computer's window is as tall as its screenshot (1440 by 900) and its bar, never stretched taller.
   const window = await project
     .locator("img")
