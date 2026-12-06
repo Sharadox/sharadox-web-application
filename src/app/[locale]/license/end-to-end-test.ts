@@ -15,9 +15,13 @@ test("the license page shows the Portuguese original and the English translation
     "href",
     "/en#web",
   );
-  for (const path of ["/LICENCA.md", "/LICENSE.md"]) {
+  // The raw texts, read from source/license/: the binding Portuguese and the English translation.
+  for (const [path, name] of [
+    ["/LICENCA.md", "# Licença Sharadox de Código Verificável\n\nVersão 0.2.0"],
+    ["/LICENSE.md", "# Sharadox Verifiable Source License\n\nVersion 0.2.0"],
+  ] as const) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(200);
-    expect(await response.text()).toContain("Sharadox");
+    expect(await response.text()).toContain(name);
   }
 });

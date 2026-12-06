@@ -1,0 +1,10 @@
+# sharadox-web-application
+
+> sharadox.com, Sharadox's own website: a thin Next.js site on @sharadox/sharadox-web-library (content, components, brand and actions live there).
+
+This file describes the repository itself, for language models and agents. The website serves its own llms.txt (src/app/llms.txt), about the site.
+
+- Repository: https://github.com/Sharadox/sharadox-web-application (Sharadox organization; main branch `index`, work on `<feature>.development` → `development` → `index`)
+- Agents: AGENTS.md (purpose, layout, commands, rules, how its specialist agent works); the workspace guide is https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md
+- Commands: pnpm install, pnpm test:unit, pnpm test:end-to-end, pnpm build, pnpm lint, pnpm type-check, pnpm verify
+- License: Sharadox Verifiable Source License (Licença Sharadox de Código Verificável) 0.2.0; LICENSE.md links the binding Portuguese text (source/license/portuguese.md) and the English translation (source/license/english.md)

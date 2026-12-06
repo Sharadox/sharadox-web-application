@@ -8,10 +8,10 @@ import { translate } from "@sharadox/internationalization-web-library/translate"
 import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
 import { siteMetadata } from "@sharadox/sharadox-web-library/utility/site-metadata";
 
-/** The binding Portuguese original, or its English translation; both live at the repository's root. */
+/** The binding Portuguese original, or its English translation, in source/license/ (LICENSE.md at the root links them). */
 const READ = {
-  pt: () => readFile(join(process.cwd(), "LICENCA.md"), "utf8"),
-  en: () => readFile(join(process.cwd(), "LICENSE.md"), "utf8"),
+  pt: () => readFile(join(process.cwd(), "source/license/portuguese.md"), "utf8"),
+  en: () => readFile(join(process.cwd(), "source/license/english.md"), "utf8"),
 } as const satisfies Record<Locale, () => Promise<string>>;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/license">): Promise<Metadata> {
