@@ -28,7 +28,7 @@ sharadox.com, Sharadox's own website: a thin Next.js site on `@sharadox/sharadox
 
 ## Commands
 
-- **Install:** `pnpm install` (pnpm is pinned in `package.json`; Node is the current LTS). Private `@sharadox` packages need the read-only `NPM_INSTALL_TOKEN`: run it through the tool, `node ../../tool/source/command/entry/index.ts with-credentials pnpm install`.
+- **Install:** `pnpm install` (pnpm is pinned in `package.json`; Node is the current LTS). Private `@sharadox` packages need the read-only `NPM_INSTALL_TOKEN`: run it through the tool, `node ../sharadox-tool/source/command/entry/index.ts with-credentials pnpm install`.
 - **Test:** `pnpm test:unit` (Vitest), `pnpm test:end-to-end` (Playwright browser and visual tests on the built application), `pnpm test:benchmark`.
 - **Build:** `pnpm build` (waits for the type check: both write `.next`).
 - **Lint:** `pnpm lint`, `pnpm type-check`, `pnpm format:check` (`pnpm format` fixes it).
@@ -37,7 +37,7 @@ sharadox.com, Sharadox's own website: a thin Next.js site on `@sharadox/sharadox
 - **Icons:** `pnpm application-icons` writes every icon from `src/app/icon.svg`.
 - **Every quick check at once:** `pnpm verify` (Turborepo, cached). The tool's `ship` runs it before anything is pushed.
 
-The workspace's `sharadox` program (`node ../../tool/source/command/entry/index.ts <command>` from here) runs the branch flow: `fetch`, `ship`, `checks`, `merge`, `bump`, `use-channel`, `verify-site`.
+The workspace's `sharadox` program (`node ../sharadox-tool/source/command/entry/index.ts <command>` from here) runs the branch flow: `fetch`, `ship`, `checks`, `merge`, `bump`, `use-channel`, `verify-site`.
 
 ## Rules
 
