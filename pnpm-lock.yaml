@@ -30,8 +30,8 @@ importers:
         specifier: ^0.7.3
         version: 0.7.3(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/sharadox-web-library':
-        specifier: 0.54.9-bot-identification.168
-        version: 0.54.9-bot-identification.168(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.54.9-bot-identification.169
+        version: 0.54.9-bot-identification.169(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/style-web-library':
         specifier: ^0.3.1
         version: 0.3.1(react@19.3.1)
@@ -1117,8 +1117,8 @@ packages:
       next: '>=16'
       react: '>=19'
 
-  '@sharadox/sharadox-web-library@0.54.9-bot-identification.168':
-    resolution: {integrity: sha512-alPOjuYj6tIU/LY+sALJRQWKdiZ2QVmeL1QLDfYJbrrbMmQBaSlTAjq5Cw3XYyX1MFx1+ZP/b2x8lC6ta1IWzQ==}
+  '@sharadox/sharadox-web-library@0.54.9-bot-identification.169':
+    resolution: {integrity: sha512-nvatrZG+IscX2moOtbGKw/yNLIsJ9hCIIuBtOSOzoQQDpOmbm9ULgqfSgi0XFuYpu0PS1Ru+wNu2/FRLK6/Uog==}
     engines: {node: '>=26'}
     peerDependencies:
       next: '>=16'
@@ -4354,7 +4354,7 @@ snapshots:
       - '@nuxt/kit'
       - vue
 
-  '@sharadox/sharadox-web-library@0.54.9-bot-identification.168(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@sharadox/sharadox-web-library@0.54.9-bot-identification.169(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@sharadox/animation-web-library': 0.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/consent-web-library': 0.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
