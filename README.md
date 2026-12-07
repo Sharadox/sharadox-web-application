@@ -15,7 +15,7 @@ This application is thin: routes (`src/app`), global styles (`src/style/global`)
 
 ## Commands
 
-`pnpm development` · `pnpm verify` (everything continuous integration runs, cached by Turborepo) · `pnpm exec playwright test --update-snapshots` (accept intended visual changes)
+`pnpm development:start` · `pnpm verify` (everything continuous integration runs, cached by Turborepo) · `pnpm exec playwright test --update-snapshots` (accept intended visual changes)
 
 Visual regression tests freeze time with Playwright's clock, scroll through the page to trigger every reveal and mask the WebGL canvas.
 

@@ -10,7 +10,7 @@ sharadox.com, Sharadox's own website: a thin Next.js site on `@sharadox/sharadox
 
 - `source/license/`: the license texts, `portuguese.md` (binding) and `english.md` (translation)
 - `.env.example`: the variable names the application reads (values never live in the repository)
-- `.github/`: continuous integration and Dependabot, written by the tool's `sync-workflows` from `Sharadox/git-hub-action-library` (do not edit by hand)
+- `.github/`: continuous integration and Dependabot, written by the tool's `workflow-sync` from `Sharadox/git-hub-action-library` (do not edit by hand)
 - `.husky/`: the pre-commit hook (lint-staged)
 - `.vscode/`: shared editor settings
 - `LICENSE.md`: the license hub (the license, the copyright notice, which text binds, links to the texts)
@@ -32,26 +32,26 @@ sharadox.com, Sharadox's own website: a thin Next.js site on `@sharadox/sharadox
 - **Test:** `pnpm test:unit` (Vitest), `pnpm test:end-to-end` (Playwright browser and visual tests on the built application), `pnpm test:benchmark`.
 - **Build:** `pnpm build` (waits for the type check: both write `.next`).
 - **Lint:** `pnpm lint`, `pnpm type-check`, `pnpm format:check` (`pnpm format` fixes it).
-- **Run:** `PORT=<free port> pnpm development` (never 3211–3213, the CI runners').
-- **Documentation:** `pnpm documentation` (TypeDoc).
-- **Icons:** `pnpm application-icons` writes every icon from `src/app/icon.svg`.
+- **Run:** `PORT=<free port> pnpm development:start` (never 3211–3213, the CI runners').
+- **Documentation:** `pnpm documentation:build` (TypeDoc).
+- **Icons:** `pnpm application-icon:build` writes every icon from `src/app/icon.svg`.
 - **Every quick check at once:** `pnpm verify` (Turborepo, cached). The tool's `ship` runs it before anything is pushed.
 
-The workspace's `sharadox` program (`node ../sharadox-tool/source/command/entry/index.ts <command>` from here) runs the branch flow: `fetch`, `ship`, `checks`, `merge`, `bump`, `use-channel`, `verify-site`.
+The workspace's `sharadox` program (`node ../sharadox-tool/source/command/entry/index.ts <command>` from here) runs the branch flow: `fetch`, `ship`, `check`, `merge`, `bump`, `channel-use`, `site-verify`.
 
 ## Rules
 
 Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md) (`../sharadox-tool/AGENTS.md` in the workspace) first: its rules are never broken. The ones that matter most here:
 
 - **Test first:** write the test, see it fail for the right reason, then write the code.
-- **Branch flow:** work on `<feature>.development` (from `origin/development`, after `sharadox fetch sharadox-web-application`), then `sharadox ship`, `checks`, `merge` into `development`. Never push to `index` or `development`; work reaches `index` (production) only when the owner asks.
-- **Names:** American English, no abbreviations, kebab case with acronyms whole (`type-script`, `git-hub`); one thing per file; folders singular.
+- **Branch flow:** work on `<feature>.development` (from `origin/development`, after `sharadox fetch sharadox-web-application`), then `sharadox ship`, `check`, `merge` into `development`. Never push to `index` or `development`; work reaches `index` (production) only when the owner asks.
+- **Names:** American English, no abbreviations, kebab case with acronyms whole (`type-script`, `git-hub`); actions named by their verb, object then verb (`contact-send`, `worktree-create`), never a noun form (see Naming in the workspace guide); one thing per file; folders singular.
 - **Secrets:** never printed, never committed; the tool's `with-credentials` gives a command the credentials it needs. Nothing that costs money without the owner's yes.
 - **Redirects** are always temporary (307/302).
 - Thin route files: the content, design and logic live in the site's library; generic needs come from the generic libraries.
 - Every site has, without being asked: full metadata, share images, `llms.txt`, `security.txt`, an installable manifest and icons from one `src/app/icon.svg`, a privacy policy, consent for anything that needs it, the legal details Portuguese and EU law require, a phone menu tested at 320 px, styles and language that remember the visitor's choice, and © start–current year. The cookie menu and policy follow every change to cookies or storage.
 - Work stops at its `<feature>.development.<domain>` preview for the owner's review unless the owner asked for production.
-- Visual snapshots are updated only after looking at the difference (`sharadox verify-site <site> --update-snapshots`). Every link leaving the site opens in a new tab; every icon comes from `@sharadox/icon-web-library`.
+- Visual snapshots are updated only after looking at the difference (`sharadox site-verify <site> --update-snapshots`). Every link leaving the site opens in a new tab; every icon comes from `@sharadox/icon-web-library`.
 - A local server runs on its own `PORT` (never 3211–3213, the CI runners').
 - **License:** Sharadox Verifiable Source License (Licença de Código Verificável Sharadox), version 0.3.0. `LICENSE.md` is the only license file at the root; the texts are in `source/license/`. `package.json` says `"license": "SEE LICENSE IN LICENSE.md"`.
 
@@ -61,7 +61,7 @@ An agent opened in this repository is its **specialist**. It takes work from the
 
 1. plans the work here and sends the orchestrator, in one round, anything only the owner can answer;
 2. may split the work among **doer** agents, each on its own `<feature>.development` branch (or its own worktree), test first;
-3. reviews their work against this file and the workspace guide (tests and coverage, documentation, names, license) and ships it with the tool (`ship`, `checks`, `merge`);
+3. reviews their work against this file and the workspace guide (tests and coverage, documentation, names, license) and ships it with the tool (`ship`, `check`, `merge`);
 4. reports back to the orchestrator: what changed, the pull requests and their checks, the previews, and anything left for the owner.
 
 It changes only this repository: work another repository needs goes back to the orchestrator.

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "development": "next dev",
+    "development:start": "next dev",
     "start": "next start",
     "build": "next build",
     "lint": "eslint --max-warnings=0 .",
@@ -13,10 +13,10 @@
     "test:unit": "vitest run --coverage --passWithNoTests",
     "test:benchmark": "vitest bench --run --passWithNoTests",
     "test:end-to-end": "playwright test",
-    "documentation": "typedoc",
+    "documentation:build": "typedoc",
     "verify": "turbo run format:check lint type-check test:unit test:benchmark build test:end-to-end",
     "prepare": "turborepo-configuration next-js-application && (husky || true)",
-    "application-icons": "application-icons"
+    "application-icon:build": "application-icons"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
