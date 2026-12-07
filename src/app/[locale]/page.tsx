@@ -1,4 +1,4 @@
-import { sendContactAction } from "@sharadox/sharadox-web-application/action/send-contact";
+import { sendContact } from "@sharadox/sharadox-web-application/action/contact-send";
 import { About } from "@sharadox/sharadox-web-library/component/about";
 import { Capability } from "@sharadox/sharadox-web-library/component/capability";
 import { Contact } from "@sharadox/sharadox-web-library/component/contact";
@@ -28,7 +28,7 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
       <Portfolio locale={locale} />
       <Process locale={locale} />
       <Faq locale={locale} />
-      <Contact locale={locale} action={sendContactAction} />
+      <Contact locale={locale} action={sendContact} />
     </PageFrame>
   );
 }

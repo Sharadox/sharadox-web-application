@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "development": "next dev",
+    "development:start": "next dev",
     "start": "next start",
     "build": "next build",
     "lint": "eslint --max-warnings=0 .",
@@ -13,10 +13,10 @@
     "test:unit": "vitest run --coverage --passWithNoTests",
     "test:benchmark": "vitest bench --run --passWithNoTests",
     "test:end-to-end": "playwright test",
-    "documentation": "typedoc",
+    "documentation:build": "typedoc",
     "verify": "turbo run format:check lint type-check test:unit test:benchmark build test:end-to-end",
     "prepare": "turborepo-configuration next-js-application && (husky || true)",
-    "application-icons": "application-icons"
+    "application-icon:build": "application-icons"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
@@ -66,14 +66,14 @@
   },
   "license": "SEE LICENSE IN LICENSE.md",
   "dependencies": {
-    "@sharadox/form-web-library": "0.9.2-development.80",
+    "@sharadox/form-web-library": "0.10.0-development.84",
     "@sharadox/icon-web-library": "^0.6.2",
     "@sharadox/internationalization-web-library": "0.5.0-development.54",
     "@sharadox/luis-pires-decor-web-library": "^0.32.5",
     "@sharadox/metadata-web-library": "0.11.2-development.65",
     "@sharadox/pointer-web-library": "^0.3.3",
     "@sharadox/scroll-web-library": "^0.7.3",
-    "@sharadox/sharadox-web-library": "0.54.11-development.189",
+    "@sharadox/sharadox-web-library": "0.55.0-development.192",
     "@sharadox/style-web-library": "^0.3.1",
     "@sharadox/web-library": "^0.11.1",
     "geist": "^1.9.2",
