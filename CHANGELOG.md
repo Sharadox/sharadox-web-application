@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.1.1
+
+App icons from the new brand: the rounded Sharadox icon in white on black (favicon, Apple icon, manifest icons, profile picture).
+
 ## 0.1.0
 
 - Sharadox website: globe hero, services, process, contact, SEO
