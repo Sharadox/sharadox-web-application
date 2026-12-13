@@ -20,7 +20,7 @@ sharadox.com, Sharadox's own website: a thin Next.js site on `@sharadox/sharadox
 - `next.config.ts`: the Next.js configuration, from `@sharadox/next-js-configuration-web-library`
 - `package.json`: scripts, dependencies (`@sharadox/*` by caret range once released) and, for packages, the published `files`
 - `playwright.config.ts`: browser and visual tests, from `@sharadox/playwright-configuration-web-library`
-- `public/`: files served as they are
+- `public/source/`: every static file, served at `/source/…`: the site's own folders (`globe/`, `portfolio/`) are committed; the brand's files are copied from `@sharadox/sharadox-brand-web-library` at their generated path by `brand-asset-copy` on every install (`brand-asset.json`, git-ignored). Only the files the site uses: `"all": true` would store about 134 MB with every Vercel deployment and needs the owner's yes
 - `src/`: the Next.js application (App Router, `src/app/`): thin route files that call the libraries
 - `vercel.json`: how Vercel builds and serves it
 - `vitest.config.ts`: unit tests, from `@sharadox/vitest-configuration-web-library` (100% coverage in libraries)
@@ -34,7 +34,7 @@ sharadox.com, Sharadox's own website: a thin Next.js site on `@sharadox/sharadox
 - **Lint:** `pnpm lint`, `pnpm type-check`, `pnpm format:check` (`pnpm format` fixes it).
 - **Run:** `PORT=<free port> pnpm development:start` (never 3211–3213, the CI runners').
 - **Documentation:** `pnpm documentation:build` (TypeDoc).
-- **Icons:** `pnpm application-icon:build` writes every icon from `src/app/icon.svg`.
+- **Icons:** every icon is the brand's generated file (`icon/rounded/black/brand/add/background/square/black/background`): the manifest's 192 and 512 PNGs and the profile picture (`index.png`, the JSON-LD logo) from `/source/`, and the root `src/app/favicon.ico`, `apple-icon.png` and `icon.svg` committed as byte copies (a unit test compares them with the package). A new brand version: copy those three again.
 - **Every quick check at once:** `pnpm verify` (Turborepo, cached). The tool's `ship` runs it before anything is pushed.
 
 The workspace's `sharadox` program (`node ../sharadox-tool/source/command/entry/index.ts <command>` from here) runs the branch flow: `fetch`, `ship`, `check`, `merge`, `bump`, `channel-use`, `site-verify`.

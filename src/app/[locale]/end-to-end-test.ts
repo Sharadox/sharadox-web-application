@@ -22,14 +22,13 @@ describeSearchEngine({
     "/pt/twitter-image",
     "/llms.txt",
     "/.well-known/security.txt",
-    // Every app icon, made from the one master (src/app/icon.svg).
+    // Every app icon: the brand's generated files (the root ones copied into src/app, the others into public/source).
     "/icon.svg",
     "/favicon.ico",
     "/apple-icon.png",
-    "/icon-192.png",
-    "/icon-512.png",
-    "/icon-maskable-512.png",
-    "/profile-picture.png",
+    "/source/icon/rounded/black/brand/add/background/square/black/background/192x192.png",
+    "/source/icon/rounded/black/brand/add/background/square/black/background/512x512.png",
+    "/source/icon/rounded/black/brand/add/background/square/black/background/index.png",
   ],
 });
 
