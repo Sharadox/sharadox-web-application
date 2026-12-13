@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.1.3
+
+sharadox-web-library 0.56.1: the bar shows only the Sharadox icon at the phone menu width; the logo in the Sharadox brand color; every page's addresses on the branch's own domain.
+
 ## 0.1.2
 
 The new Sharadox logotype in the bar and the footer, on the share image and in the emails, and the rounded icon on the social images (sharadox-web-library 0.56.0).
