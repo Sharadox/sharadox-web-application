@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/sharadox-web-application",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "scripts": {
     "development:start": "next dev",
@@ -73,7 +73,7 @@
     "@sharadox/metadata-web-library": "0.11.2-development.65",
     "@sharadox/pointer-web-library": "^0.3.3",
     "@sharadox/scroll-web-library": "^0.7.3",
-    "@sharadox/sharadox-web-library": "0.55.0-development.192",
+    "@sharadox/sharadox-web-library": "0.56.0-development.202",
     "@sharadox/style-web-library": "^0.3.1",
     "@sharadox/web-library": "^0.11.1",
     "geist": "^1.9.2",
