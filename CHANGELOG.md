@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.1.2
+
+The new Sharadox logotype in the bar and the footer, on the share image and in the emails, and the rounded icon on the social images (sharadox-web-library 0.56.0).
+
 ## 0.1.1
 
 App icons from the new brand: the rounded Sharadox icon in white on black (favicon, Apple icon, manifest icons, profile picture).
