@@ -26,7 +26,11 @@ export const viewport: Viewport = {
   colorScheme: "dark light",
 };
 
-export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+/**
+ * The site's metadata, for this layout and for the home page beside it (which re-exports it): a page in the folder
+ * of the share card files must name the cards itself, or Next.js names them with a preview's vercel.app address.
+ */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!LOCALES.isLocale(locale)) return {};
   return pageMetadata({
