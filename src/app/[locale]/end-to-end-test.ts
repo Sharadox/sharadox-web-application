@@ -61,6 +61,26 @@ test("page titles carry the whole slogan, full stop included", async ({ page }) 
   }
 });
 
+test("the page's own metadata names its share cards, so a preview never shows its vercel.app address", async ({
+  page,
+}) => {
+  // Next.js resolves the share card files' own tags against a preview's *.vercel.app address, whatever the site's
+  // address: the files sit in a route group, apart from every page, and pageMetadata names them instead.
+  for (const path of ["/en", "/pt/privacy"]) {
+    await page.goto(path);
+    const locale = path.slice(1, 3);
+    await expect(page.locator('meta[property="og:image"]'), path).toHaveAttribute(
+      "content",
+      `https://sharadox.com/${locale}/opengraph-image`,
+    );
+  }
+  await page.goto("/en");
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    "content",
+    "https://sharadox.com/en/twitter-image",
+  );
+});
+
 test("every redirect is temporary", async ({ request }) => {
   for (const path of ["/", "/license"]) {
     const response = await request.get(path, { maxRedirects: 0 });
