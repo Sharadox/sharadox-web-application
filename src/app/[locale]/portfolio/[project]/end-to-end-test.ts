@@ -138,3 +138,33 @@ test("a project's earlier address leads to its current one, temporarily", async 
   expect(response.status()).toBe(307);
   expect(response.headers().location).toBe("/pt/portfolio/luis-pires-decor-website-and-rebranding");
 });
+
+test("the project's page carries the Portfolio lockup in the bar, 28 pixels high like every Sharadox site's logo; the home page the logotype", async ({
+  page,
+}) => {
+  await page.goto("/en/portfolio/luis-pires-decor-website-and-rebranding");
+  const home = page.locator("header").first().getByRole("link", { name: "Sharadox Portfolio" });
+  await expect(home).toHaveAttribute("href", "/en");
+  const parts = home.locator('[class*="lockup"] > *');
+  await expect(parts).toHaveCount(4);
+  const box = (index: number) => parts.nth(index).boundingBox();
+  expect((await box(0))!.height).toBe(28);
+  // Every part one em high on one baseline, the slash in the middleground.
+  for (const index of [2, 3]) {
+    expect(Math.abs((await box(index))!.y - (await box(0))!.y)).toBeLessThanOrEqual(0.5);
+    expect((await box(index))!.height).toBe(28);
+  }
+  expect(await parts.nth(2).evaluate((separator) => getComputedStyle(separator).color)).toMatch(
+    /rgb\((94, 94, 94|161, 161, 161)\)/,
+  );
+  // "[icon] / Portfolio" below 1280 pixels, where the Sharadox name has no room.
+  await expect(parts.nth(1)).toBeVisible({ visible: page.viewportSize()!.width >= 1280 });
+
+  for (const path of ["/en", "/en/license", "/en/privacy"]) {
+    await page.goto(path);
+    const logo = page.locator("header").first().getByRole("link", { name: "Sharadox", exact: true });
+    await expect(logo.locator('[class*="lockup"]')).toHaveCount(0);
+    const drawing = logo.locator("svg:visible").first();
+    expect((await drawing.boundingBox())!.height).toBe(28);
+  }
+});
