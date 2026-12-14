@@ -8,6 +8,7 @@ import { ProjectPage } from "@sharadox/sharadox-web-library/component/project-pa
 import type { Project } from "@sharadox/sharadox-web-library/component/portfolio/type";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 import { PORTFOLIO } from "@sharadox/sharadox-web-library/content/portfolio";
+import { sitePage } from "@sharadox/sharadox-web-library/content/page";
 import { separated } from "@sharadox/web-library/text/separated";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
@@ -48,15 +49,11 @@ export const generateStaticParams = () => PORTFOLIO.projects.map((project) => ({
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/portfolio/[project]">): Promise<Metadata> {
   const { locale, project: key } = (await params) as { locale: Locale; project: string };
-  const project = projectOf(key)!;
+  const path = `${PORTFOLIO.path}/${key}`;
+  const page = sitePage(locale, path)!;
   // "<project> · Sharadox Portfolio" already names the site: no " · Sharadox" after it.
-  const title = separated(project.title, translate(PORTFOLIO.pageTitle, locale));
-  const metadata = siteMetadata({
-    locale,
-    path: `${PORTFOLIO.path}/${project.key}`,
-    title,
-    description: translate(project.text, locale),
-  });
+  const title = separated(page.title!, translate(PORTFOLIO.pageTitle, locale));
+  const metadata = siteMetadata({ locale, path, title, description: page.description! });
   return { ...metadata, title: { absolute: title } };
 }
 

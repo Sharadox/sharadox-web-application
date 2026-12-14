@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.1.4
+
+Every page has its own share card with its title (/source/share-card/<locale><path>/index.png); the old per-language card addresses redirect (307) to the home page's.
+
 ## 0.1.3
 
 sharadox-web-library 0.56.1: the bar shows only the Sharadox icon at the phone menu width; the logo in the Sharadox brand color; every page's addresses on the branch's own domain.

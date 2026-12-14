@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { License } from "@sharadox/sharadox-web-library/component/license";
 import { LICENSE } from "@sharadox/sharadox-web-library/content/license";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
-import { translate } from "@sharadox/internationalization-web-library/translate";
+import { sitePage } from "@sharadox/sharadox-web-library/content/page";
 import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
 import { siteMetadata } from "@sharadox/sharadox-web-library/utility/site-metadata";
 
@@ -16,13 +16,8 @@ const READ = {
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/license">): Promise<Metadata> {
   const locale = (await params).locale as Locale;
-  const title = translate(LICENSE.title, locale);
-  return siteMetadata({
-    locale,
-    path: LICENSE.path,
-    title,
-    description: translate(LICENSE.description, locale),
-  });
+  const { title, description } = sitePage(locale, LICENSE.path)!;
+  return siteMetadata({ locale, path: LICENSE.path, title: title!, description: description! });
 }
 
 export default async function LicensePage({ params }: PageProps<"/[locale]/license">) {

@@ -14,7 +14,7 @@ import { Services } from "@sharadox/sharadox-web-library/component/services";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
 
-// The share cards beside this page are named by the metadata, not by Next.js (see the layout).
+// The home page's metadata is the site's own (see the layout).
 export { generateMetadata } from "@sharadox/sharadox-web-application/app/[locale]/layout";
 
 export default async function Page({ params }: PageProps<"/[locale]">) {
