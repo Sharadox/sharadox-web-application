@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.1.6
+
+Portfolio project pages carry the "[icon] Sharadox / Portfolio" lockup in the bar ("[icon] / Portfolio" below 1280px) and on their share cards; home, license and privacy keep the logotype (sharadox-web-library 0.59, sharadox-brand-web-library 0.4).
+
 ## 0.1.5
 
 Every page's share card is the owner-approved "Atlas" card (sharadox-web-library 0.58): the globe with white arcs from Almancil, the slogan or the page's title and description, sharadox.com.
