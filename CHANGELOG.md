@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/sharadox-web-application`, newest fir
 
 ## 0.1.4
 
-Every page has its own share card with its title (/source/share-card/<locale><path>/index.png); the old per-language card addresses redirect (307) to the home page's.
+Every page has its own share card with its title in each language, the Next.js way: each page segment's `opengraph-image.tsx` (`src/utility/page-share-card`, metadata-web-library's `pageShareImage`), which Next.js names in `og:image` and `twitter:image`; the home segment keeps its `twitter-image.tsx`, so `/<locale>/opengraph-image` and `twitter-image` stay the home page's card.
 
 ## 0.1.3
 

@@ -27,8 +27,8 @@ export const viewport: Viewport = {
 };
 
 /**
- * The site's metadata, for this layout and for the home page beside it (which re-exports it), with the home page's
- * own share card (the slogan).
+ * The site's metadata, for this layout and for the home page beside it (which re-exports it); the home page's share
+ * card (the slogan) is the opengraph-image beside it.
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
