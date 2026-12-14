@@ -1,4 +1,5 @@
 import { defineNextConfiguration } from "@sharadox/next-js-configuration-web-library/next-configuration";
+import { shareCardRedirects } from "@sharadox/metadata-web-library/share-card";
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { BRAND_ICON } from "./src/content/static-file";
 
@@ -23,6 +24,9 @@ export default defineNextConfiguration({
           ["/globe/land.bin", "/source/globe/land.bin"],
           ["/portfolio/:project/:file([a-z-]+\\.webp)", "/source/portfolio/:project/:file"],
         ].map(([source, destination]) => ({ source: source!, destination: destination!, permanent: false })),
+        // Every page has its own share card (2026-12-14); the one card per language each page named before leads to
+        // the home page's.
+        ...shareCardRedirects({ locales: LOCALES }),
         {
           source: "/:locale/portfolio/luis-pires-decor",
           destination: "/:locale/portfolio/luis-pires-decor-website-and-rebranding",

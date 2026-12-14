@@ -6,6 +6,7 @@ import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { describeInstallability } from "@sharadox/test-web-library/installability-suite";
 import { describeLocaleMemory, describeStyleMemory } from "@sharadox/test-web-library/preference-suite";
 import { describeSearchEngine } from "@sharadox/test-web-library/search-engine-suite";
+import { describeShareCards } from "@sharadox/test-web-library/share-card-suite";
 
 describeSearchEngine({
   origin: "https://sharadox.com",
@@ -18,8 +19,6 @@ describeSearchEngine({
     { path: "/pt/privacy", language: "pt", heading: "Política de Privacidade" },
   ],
   routes: [
-    "/en/opengraph-image",
-    "/pt/twitter-image",
     "/llms.txt",
     "/.well-known/security.txt",
     // Every app icon: the brand's generated files (the root ones copied into src/app, the others into public/source).
@@ -31,6 +30,9 @@ describeSearchEngine({
     "/source/icon/rounded/black/brand/add/background/square/black/background/index.png",
   ],
 });
+
+// Every page's own card, named on the branch's own address (never a preview's vercel.app one).
+describeShareCards({ origin: "https://sharadox.com", locales: LOCALES.locales });
 
 describeInstallability("/en");
 
@@ -58,26 +60,6 @@ test("page titles carry the whole slogan, full stop included", async ({ page }) 
     await page.goto(path);
     await expect(page).toHaveTitle(title);
   }
-});
-
-test("the page's own metadata names its share cards, so a preview never shows its vercel.app address", async ({
-  page,
-}) => {
-  // Next.js resolves the share card files' own tags against a preview's *.vercel.app address, whatever the site's
-  // address: the files sit in a route group, apart from every page, and pageMetadata names them instead.
-  for (const path of ["/en", "/pt/privacy"]) {
-    await page.goto(path);
-    const locale = path.slice(1, 3);
-    await expect(page.locator('meta[property="og:image"]'), path).toHaveAttribute(
-      "content",
-      `https://sharadox.com/${locale}/opengraph-image`,
-    );
-  }
-  await page.goto("/en");
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
-    "content",
-    "https://sharadox.com/en/twitter-image",
-  );
 });
 
 test("every redirect is temporary", async ({ request }) => {

@@ -27,8 +27,8 @@ export const viewport: Viewport = {
 };
 
 /**
- * The site's metadata, for this layout and for the home page beside it (which re-exports it): a page in the folder
- * of the share card files must name the cards itself, or Next.js names them with a preview's vercel.app address.
+ * The site's metadata, for this layout and for the home page beside it (which re-exports it), with the home page's
+ * own share card (the slogan).
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

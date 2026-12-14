@@ -21,8 +21,8 @@ importers:
         specifier: ^0.32.5
         version: 0.32.5(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/metadata-web-library':
-        specifier: 0.12.0-development.80
-        version: 0.12.0-development.80(@resvg/resvg-js@2.6.2)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+        specifier: 0.13.0-page-share-card.85
+        version: 0.13.0-page-share-card.85(@resvg/resvg-js@2.6.2)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/pointer-web-library':
         specifier: ^0.3.3
         version: 0.3.3(react@19.3.1)
@@ -30,8 +30,8 @@ importers:
         specifier: ^0.7.3
         version: 0.7.3(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/sharadox-web-library':
-        specifier: 0.56.1-development.212
-        version: 0.56.1-development.212(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.57.0-page-share-card.214
+        version: 0.57.0-page-share-card.214(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/style-web-library':
         specifier: ^0.3.1
         version: 0.3.1(react@19.3.1)
@@ -76,8 +76,8 @@ importers:
         specifier: 0.3.0-development.16
         version: 0.3.0-development.16(react@19.3.1)
       '@sharadox/test-web-library':
-        specifier: ^0.9.2
-        version: 0.9.2(@playwright/test@1.65.0)(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vitest@5.1.0)
+        specifier: 0.12.0-page-share-card.92
+        version: 0.12.0-page-share-card.92(@playwright/test@1.65.0)(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vitest@5.1.0)
       '@sharadox/turborepo-configuration-web-library':
         specifier: ^0.1.4
         version: 0.1.4(turbo@2.11.10)
@@ -1097,20 +1097,8 @@ packages:
       '@resvg/resvg-js':
         optional: true
 
-  '@sharadox/metadata-web-library@0.12.0-development.77':
-    resolution: {integrity: sha512-xA8rGflLf49tYIjO+TfJkJgHBcvvwmNQbB65sd2tM/8Do9UX+jgDTdIWoCj+BMIY9KA39kcyIwd6Im5DyJ+HnA==}
-    engines: {node: '>=26'}
-    hasBin: true
-    peerDependencies:
-      '@resvg/resvg-js': '>=2'
-      next: '>=16'
-      react: '>=19'
-    peerDependenciesMeta:
-      '@resvg/resvg-js':
-        optional: true
-
-  '@sharadox/metadata-web-library@0.12.0-development.80':
-    resolution: {integrity: sha512-I256nHoDMIoQos5p6Jjo2PI1DMrHYIPyw4QKP4HcT1yB9f9KOU2+dFfaWHX8vm2AFPYk1Ux5l9Lsjnf+Xpe+pw==}
+  '@sharadox/metadata-web-library@0.13.0-page-share-card.85':
+    resolution: {integrity: sha512-TUphbGZoRYyyV35uLkrpkCYU0IOQ+2JoE0Svb+oJKfUccvZ2yaunjMBidjS2OO59JkrW+Jf1/Qxe2XMpA8ClhA==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
@@ -1186,8 +1174,8 @@ packages:
       react:
         optional: true
 
-  '@sharadox/sharadox-web-library@0.56.1-development.212':
-    resolution: {integrity: sha512-RuVNwJxGxDwo/cJvAvtNQSexJTd2FfS+VnLkQC9IJBfQWDI040GYl4teXaSASDDbnGM+orwiWQtyKpj8awIirg==}
+  '@sharadox/sharadox-web-library@0.57.0-page-share-card.214':
+    resolution: {integrity: sha512-TZey+bsaBLOTGId5YjhmtkbM5M8iRz/MlfYmEdNGOu+VkdKeqxN3hp2jB2eRBBz44NGTnRup4PDCl8h9xbxabg==}
     engines: {node: '>=26'}
     peerDependencies:
       next: '>=16'
@@ -1209,8 +1197,8 @@ packages:
     peerDependencies:
       react: '>=19'
 
-  '@sharadox/test-web-library@0.9.2':
-    resolution: {integrity: sha512-2UwULwDxH2Z7iFst+YW1UQ/5u4esg0DpivvncAxNWW//nb4nwVRWgJNJtPwJFeVURI520QFZnLYgqGHRk8LVaw==}
+  '@sharadox/test-web-library@0.12.0-page-share-card.92':
+    resolution: {integrity: sha512-TIlKuQOoEX5276Eh7zsJ0I1xUgndfNOjG53NDALDKjk9HuZv/pOLqNVwcf9hQ3NzvE7BMUHIhRHWxv/lmz2TLg==}
     engines: {node: '>=26'}
     peerDependencies:
       '@playwright/test': '>=1.50'
@@ -4405,16 +4393,7 @@ snapshots:
     optionalDependencies:
       '@resvg/resvg-js': 2.6.2
 
-  '@sharadox/metadata-web-library@0.12.0-development.77(@resvg/resvg-js@2.6.2)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
-    dependencies:
-      '@sharadox/internationalization-web-library': 0.5.0-development.54(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
-      '@sharadox/web-library': 0.11.1
-      next: 16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
-      react: 19.3.1
-    optionalDependencies:
-      '@resvg/resvg-js': 2.6.2
-
-  '@sharadox/metadata-web-library@0.12.0-development.80(@resvg/resvg-js@2.6.2)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
+  '@sharadox/metadata-web-library@0.13.0-page-share-card.85(@resvg/resvg-js@2.6.2)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
     dependencies:
       '@sharadox/internationalization-web-library': 0.5.0-development.54(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/web-library': 0.11.1
@@ -4478,7 +4457,7 @@ snapshots:
     optionalDependencies:
       react: 19.3.1
 
-  '@sharadox/sharadox-web-library@0.56.1-development.212(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@sharadox/sharadox-web-library@0.57.0-page-share-card.214(@resvg/resvg-js@2.6.2)(@types/react@19.3.0)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@sharadox/animation-web-library': 0.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/consent-web-library': 0.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4489,7 +4468,7 @@ snapshots:
       '@sharadox/internationalization-web-library': 0.5.0-development.54(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/legal-web-library': 0.1.3(react@19.3.1)
       '@sharadox/menu-web-library': 0.1.3(react@19.3.1)
-      '@sharadox/metadata-web-library': 0.12.0-development.77(@resvg/resvg-js@2.6.2)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+      '@sharadox/metadata-web-library': 0.13.0-page-share-card.85(@resvg/resvg-js@2.6.2)(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/pointer-web-library': 0.3.3(react@19.3.1)
       '@sharadox/privacy-web-library': 0.2.0-development.33(react@19.3.1)
       '@sharadox/scroll-web-library': 0.7.3(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.65.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
@@ -4524,7 +4503,7 @@ snapshots:
       '@sharadox/web-library': 0.11.1
       react: 19.3.1
 
-  '@sharadox/test-web-library@0.9.2(@playwright/test@1.65.0)(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vitest@5.1.0)':
+  '@sharadox/test-web-library@0.12.0-page-share-card.92(@playwright/test@1.65.0)(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vitest@5.1.0)':
     dependencies:
       '@sharadox/web-library': 0.11.1
     optionalDependencies:
