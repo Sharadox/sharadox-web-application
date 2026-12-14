@@ -7,6 +7,10 @@ import { describeInstallability } from "@sharadox/test-web-library/installabilit
 import { describeLocaleMemory, describeStyleMemory } from "@sharadox/test-web-library/preference-suite";
 import { describeSearchEngine } from "@sharadox/test-web-library/search-engine-suite";
 import { describeShareCards } from "@sharadox/test-web-library/share-card-suite";
+import { translate } from "@sharadox/internationalization-web-library/translate";
+import { sitePage } from "@sharadox/sharadox-web-library/content/page";
+import { PORTFOLIO } from "@sharadox/sharadox-web-library/content/portfolio";
+import { SITE } from "@sharadox/sharadox-web-library/content/site";
 
 describeSearchEngine({
   origin: "https://sharadox.com",
@@ -31,8 +35,15 @@ describeSearchEngine({
   ],
 });
 
-// Every page's own card, named on the branch's own address (never a preview's vercel.app one).
-describeShareCards({ origin: "https://sharadox.com", locales: LOCALES.locales });
+// Every page's own card (its segment's opengraph-image), on the site's own address, its alt text the page's title in
+// English (Next.js takes one per file): the company's name on the home page, the portfolio's for its projects.
+describeShareCards({
+  origin: "https://sharadox.com",
+  alt: (path) =>
+    path.startsWith(`${PORTFOLIO.path}/`)
+      ? translate(PORTFOLIO.pageTitle, "en")
+      : (sitePage("en", path)?.title ?? SITE.name),
+});
 
 describeInstallability("/en");
 
