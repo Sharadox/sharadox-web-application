@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.1.5
+
+Every page's share card is the owner-approved "Atlas" card (sharadox-web-library 0.58): the globe with white arcs from Almancil, the slogan or the page's title and description, sharadox.com.
+
 ## 0.1.4
 
 Every page has its own share card with its title in each language, the Next.js way: each page segment's `opengraph-image.tsx` (`src/utility/page-share-card`, metadata-web-library's `pageShareImage`), which Next.js names in `og:image` and `twitter:image`; the home segment keeps its `twitter-image.tsx`, so `/<locale>/opengraph-image` and `twitter-image` stay the home page's card.
