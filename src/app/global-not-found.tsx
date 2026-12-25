@@ -9,6 +9,8 @@ import { STYLES } from "@sharadox/sharadox-web-library/content/style";
 import { separated } from "@sharadox/web-library/text/separated";
 import { SmoothScroll } from "@sharadox/scroll-web-library/smooth-scroll";
 import { NotFoundPage } from "@sharadox/sharadox-web-application/component/not-found-page";
+import { ApplicationFrame } from "@sharadox/sharadox-web-library/component/application-frame";
+import { branchAddress } from "@sharadox/metadata-web-library/branch-address";
 import "@sharadox/sharadox-web-application/style/global/index.scss";
 
 // Addresses no route answers at all (files that don't exist, for example): the same 404, in the default language.
@@ -27,7 +29,9 @@ export default function GlobalNotFound() {
       </head>
       <body id="top">
         <SmoothScroll />
-        <NotFoundPage />
+        <ApplicationFrame locale={LOCALES.defaultLocale}>
+          <NotFoundPage accountAddress={branchAddress(SITE.accountUrl)} />
+        </ApplicationFrame>
       </body>
     </html>
   );
