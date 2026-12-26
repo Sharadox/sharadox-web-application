@@ -64,11 +64,7 @@
   "pnpm": {
     "ignoredBuiltDependencies": [
       "@parcel/watcher"
-    ],
-    "overrides": {
-      "@sharadox/account-web-library": "0.31.21-client-entry.351",
-      "@sharadox/interface-web-library": "0.6.5-development.123"
-    }
+    ]
   },
   "license": "SEE LICENSE IN LICENSE.md",
   "dependencies": {
@@ -79,7 +75,7 @@
     "@sharadox/metadata-web-library": "^0.13.1",
     "@sharadox/pointer-web-library": "^0.5.1",
     "@sharadox/scroll-web-library": "^0.7.4",
-    "@sharadox/sharadox-web-library": "0.61.4-client-entry.280",
+    "@sharadox/sharadox-web-library": "^0.61.3",
     "@sharadox/style-web-library": "^0.3.2",
     "@sharadox/web-library": "^0.12.1",
     "geist": "^1.9.2",
