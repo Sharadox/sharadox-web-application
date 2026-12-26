@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/sharadox-web-application",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "scripts": {
     "development:start": "next dev",
@@ -66,7 +66,7 @@
       "@parcel/watcher"
     ],
     "overrides": {
-      "@sharadox/account-web-library": "0.31.20-development.348",
+      "@sharadox/account-web-library": "0.31.21-client-entry.351",
       "@sharadox/interface-web-library": "0.6.5-development.123"
     }
   },
@@ -79,7 +79,7 @@
     "@sharadox/metadata-web-library": "^0.13.1",
     "@sharadox/pointer-web-library": "^0.5.1",
     "@sharadox/scroll-web-library": "^0.7.4",
-    "@sharadox/sharadox-web-library": "0.61.2-development.274",
+    "@sharadox/sharadox-web-library": "0.61.4-client-entry.280",
     "@sharadox/style-web-library": "^0.3.2",
     "@sharadox/web-library": "^0.12.1",
     "geist": "^1.9.2",
