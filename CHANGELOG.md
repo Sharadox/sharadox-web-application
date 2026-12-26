@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.2.2
+
+No database code in the browser: the home page loads 80 KiB less JavaScript (20 KiB gzipped).
+
 ## 0.2.1
 
 The bar's icons are 14 px; signed in, the Avatar sits in the Sign In button's box.
