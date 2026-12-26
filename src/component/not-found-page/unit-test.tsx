@@ -3,9 +3,15 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { installBrowserEnvironment } from "@sharadox/test-web-library/browser-environment";
 
 const pathname = { value: "/pt/old-page" as string | null };
-vi.mock("next/navigation", () => ({ usePathname: () => pathname.value, useRouter: () => ({ push: () => {} }) }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => pathname.value,
+  useSearchParams: () => new URLSearchParams(),
+  useRouter: () => ({ push: () => {}, refresh: () => {} }),
+}));
 vi.mock("@sharadox/globe-web-library/globe", () => ({ Globe: () => null }));
 const { NotFoundPage } = await import("@sharadox/sharadox-web-application/component/not-found-page");
+
+const ACCOUNT = "https://development.account.sharadox.com";
 
 beforeEach(() => installBrowserEnvironment());
 afterEach(() => {
@@ -15,7 +21,7 @@ afterEach(() => {
 });
 
 test("speaks the address's language and keeps the rest of the address when switching", () => {
-  render(<NotFoundPage />);
+  render(<NotFoundPage accountAddress={ACCOUNT} />);
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Esta página está fora do mapa.");
   expect(screen.getByRole("contentinfo").querySelector('a[hreflang="en"]')!.getAttribute("href")).toBe("/en/old-page");
 });
@@ -26,13 +32,19 @@ test.each([
   [null, "/"],
 ])("falls back to the default language and home for %s", (current, shown) => {
   pathname.value = current;
-  render(<NotFoundPage />);
+  render(<NotFoundPage accountAddress={ACCOUNT} />);
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("This page is off the map.");
   expect(screen.getByText(shown, { selector: "span" })).toBeTruthy();
 });
 
 test("takes the address from outside, for the global 404", () => {
-  render(<NotFoundPage path="/report.pdf" />);
+  render(<NotFoundPage path="/report.pdf" accountAddress={ACCOUNT} />);
   expect(screen.getByText("/report.pdf")).toBeTruthy();
   expect(screen.getByRole("contentinfo").querySelector('a[hreflang="pt"]')!.getAttribute("href")).toBe("/pt");
+});
+
+test("leads the footer's Account link to Account Settings on the account site it is given", () => {
+  pathname.value = "/en/old-page";
+  render(<NotFoundPage accountAddress={ACCOUNT} />);
+  expect(screen.getByRole("contentinfo").querySelector('a[href="' + ACCOUNT + '/en"]')!.textContent).toBe("Account");
 });

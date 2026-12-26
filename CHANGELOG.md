@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.2.0
+
+The Sharadox Account in the bar on every page: Sign In (signed out), the bell and the Avatar (signed in), read in the browser from account.sharadox.com on the same branch; the footer's Account link; privacy policy and cookie panel cover accounts (sharadox-web-library 0.60).
+
 ## 0.1.6
 
 Portfolio project pages carry the "[icon] Sharadox / Portfolio" lockup in the bar ("[icon] / Portfolio" below 1280px) and on their share cards; home, license and privacy keep the logotype (sharadox-web-library 0.59, sharadox-brand-web-library 0.4).

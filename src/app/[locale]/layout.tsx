@@ -13,6 +13,7 @@ import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { SITE } from "@sharadox/sharadox-web-library/content/site";
 import { SLOGAN } from "@sharadox/sharadox-web-library/content/slogan";
 import { STYLES } from "@sharadox/sharadox-web-library/content/style";
+import { ApplicationFrame } from "@sharadox/sharadox-web-library/component/application-frame";
 import { separated } from "@sharadox/web-library/text/separated";
 import "@sharadox/sharadox-web-application/style/global/index.scss";
 
@@ -63,7 +64,8 @@ export default async function Layout({ children, params }: LayoutProps<"/[locale
         <StructuredData locale={locale} />
         {/* Every page scrolls smoothly, and its section links (SectionLink) glide through it. */}
         <SmoothScroll />
-        {children as ReactNode}
+        {/* The bar's account pieces (the Avatar's menu, the bell, their notifications) in Sharadox's look. */}
+        <ApplicationFrame locale={locale}>{children as ReactNode}</ApplicationFrame>
       </body>
     </html>
   );
