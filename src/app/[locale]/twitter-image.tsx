@@ -1,7 +1,2 @@
-import { localizedShareImage } from "@sharadox/metadata-web-library/route";
-import { renderShareImage } from "@sharadox/sharadox-web-library/component/share-image";
-import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
-
-const share = localizedShareImage({ locales: LOCALES, alt: "Sharadox", render: renderShareImage });
-export const { size, contentType, alt, generateStaticParams } = share;
-export default share.image;
+// The home page's card for Twitter too, so the address /<locale>/twitter-image keeps working.
+export { size, contentType, alt, generateStaticParams, default } from "./opengraph-image";

@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 import { describeConsumerNotices } from "@sharadox/test-web-library/consumer-notice-suite";
 import { describeSocialImages } from "@sharadox/test-web-library/social-image-suite";
@@ -6,40 +7,56 @@ import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { describeInstallability } from "@sharadox/test-web-library/installability-suite";
 import { describeLocaleMemory, describeStyleMemory } from "@sharadox/test-web-library/preference-suite";
 import { describeSearchEngine } from "@sharadox/test-web-library/search-engine-suite";
+import { describeShareCards } from "@sharadox/test-web-library/share-card-suite";
+import { translate } from "@sharadox/internationalization-web-library/translate";
+import { sitePage } from "@sharadox/sharadox-web-library/content/page";
+import { PORTFOLIO } from "@sharadox/sharadox-web-library/content/portfolio";
+import { SITE } from "@sharadox/sharadox-web-library/content/site";
 
 describeSearchEngine({
   origin: "https://sharadox.com",
   structuredDataTypes: ["Organization", "WebSite"],
   pages: [
     { path: "/en", language: "en", heading: "Technologies" },
-    { path: "/pt", language: "pt-PT", heading: "Tecnologias" },
+    { path: "/pt", language: "pt", heading: "Tecnologias" },
     { path: "/en/license", language: "en", heading: "Sharadox Verifiable Source License" },
     { path: "/en/privacy", language: "en", heading: "Privacy Policy" },
-    { path: "/pt/privacy", language: "pt-PT", heading: "Política de Privacidade" },
+    { path: "/pt/privacy", language: "pt", heading: "Política de Privacidade" },
   ],
   routes: [
-    "/en/opengraph-image",
-    "/pt/twitter-image",
     "/llms.txt",
     "/.well-known/security.txt",
-    // Every app icon, made from the one master (src/app/icon.svg).
+    // Every app icon: the brand's generated files (the root ones copied into src/app, the others into public/source).
     "/icon.svg",
     "/favicon.ico",
     "/apple-icon.png",
-    "/icon-192.png",
-    "/icon-512.png",
-    "/icon-maskable-512.png",
-    "/profile-picture.png",
+    "/source/icon/rounded/black/brand/add/background/square/black/background/192x192.png",
+    "/source/icon/rounded/black/brand/add/background/square/black/background/512x512.png",
+    "/source/icon/rounded/black/brand/add/background/square/black/background/index.png",
   ],
+});
+
+// Every page's own card (its segment's opengraph-image), on the site's own address, its alt text the page's title in
+// English (Next.js takes one per file): the company's name on the home page, the portfolio's for its projects.
+describeShareCards({
+  origin: "https://sharadox.com",
+  alt: (path) =>
+    path.startsWith(`${PORTFOLIO.path}/`)
+      ? translate(PORTFOLIO.pageTitle, "en")
+      : (sitePage("en", path)?.title ?? SITE.name),
 });
 
 describeInstallability("/en");
 
-describeLocaleMemory({
-  browserLocale: "pt-PT",
-  automaticPath: "/pt",
-  switchName: "Idioma",
-  pick: { link: "EN", path: "/en" },
+test.describe(() => {
+  // Below 720px the language switch sits in the menu; the desktop run covers remembering the choice.
+  test.skip(({ isMobile }) => isMobile, "the language switch is in the menu on phones");
+  describeLocaleMemory({
+    browserLocale: "pt-PT",
+    automaticPath: "/pt",
+    switchName: "Idioma",
+    pick: { link: "EN", path: "/en" },
+  });
 });
 
 describeStyleMemory({
@@ -68,12 +85,20 @@ test("every redirect is temporary", async ({ request }) => {
   }
 });
 
+/** Picks a language in the bar, or in the menu below 720px, where the switch moves. */
+async function pickLanguage(page: Page, name: string) {
+  const menu = page.getByRole("banner").getByRole("button", { name: "Open menu" });
+  if (await menu.isVisible()) await menu.click();
+  const where = (await page.locator("#menu").isVisible()) ? page.locator("#menu") : page.getByRole("banner");
+  await where.getByRole("group", { name: "Language" }).getByRole("link", { name }).click();
+}
+
 test("switching language happens in place: no reload, no replayed entrance", async ({ page }) => {
   await page.goto("/en");
   await page.evaluate(() => Object.assign(window, { samePage: true }));
   await page.mouse.wheel(0, 1200);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
-  await page.getByRole("group", { name: "Language" }).getByRole("link", { name: "PT" }).click();
+  await pickLanguage(page, "PT");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("html")).toHaveAttribute("data-soft-navigation", "");
   expect(await page.evaluate(() => (window as unknown as { samePage?: boolean }).samePage)).toBe(true);
@@ -89,7 +114,7 @@ test("switching language keeps the reader on the same section", async ({ page })
   await page
     .locator("#process")
     .evaluate((section) => scrollTo({ top: section.getBoundingClientRect().top + scrollY - 80, behavior: "instant" }));
-  await page.getByRole("group", { name: "Language" }).getByRole("link", { name: "PT" }).click();
+  await pickLanguage(page, "PT");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("#process h2")).toBeInViewport();
 });
@@ -97,7 +122,7 @@ test("switching language keeps the reader on the same section", async ({ page })
 test("a chosen style stays when the language changes", async ({ page }) => {
   await page.goto("/en");
   await page.getByRole("radiogroup", { name: "Style" }).first().getByRole("radio", { name: "White" }).click();
-  await page.getByRole("group", { name: "Language" }).getByRole("link", { name: "PT" }).click();
+  await pickLanguage(page, "PT");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("html")).toHaveAttribute("data-style-color", "white");
 });
@@ -161,7 +186,7 @@ test("links that leave the site open in a new tab, and the footer's networks are
   const left = first!.x - box!.x;
   const right = box!.x + box!.width - (last!.x + last!.width);
   expect(Math.abs(left - right)).toBeLessThanOrEqual(2);
-  // The legal links two to a row, the last one alone centered under both.
+  // On a phone the legal links stand one to a row, each centered (two to a row leave Cookie Preferences too narrow).
   const legal = footer.getByRole("navigation", { name: "Legal" });
   const [area, lone] = await Promise.all([legal.boundingBox(), legal.locator("> *").last().boundingBox()]);
   expect(Math.abs(lone!.x - area!.x - (area!.x + area!.width - (lone!.x + lone!.width)))).toBeLessThanOrEqual(2);

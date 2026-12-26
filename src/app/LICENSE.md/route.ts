@@ -2,5 +2,5 @@ import { fileRoute } from "@sharadox/metadata-web-library/route";
 
 export const dynamic = "force-static";
 
-/** The raw license text, as published in the repository. */
-export const { GET } = fileRoute("LICENSE.md");
+/** The license's English translation, as published in the repository (source/license/english.md). */
+export const { GET } = fileRoute("source/license/english.md");

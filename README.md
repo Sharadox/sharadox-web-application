@@ -6,16 +6,18 @@ Built on the Sharadox engineering standard (see `template-web-application`): Typ
 
 ## Structure
 
-This application is thin: routes (`src/app`), global styles (`src/style/global`), configuration, the contact form's server action (`src/action/send-contact`) and the globe land-points generator (`src/script/globe-points`). Everything the site is made of lives in [`@sharadox/sharadox-web-library`](https://github.com/Sharadox/sharadox-web-library); generic pieces come from [`@sharadox/web-library`](https://github.com/Sharadox/web-library) and email from [`@sharadox/email-web-library`](https://github.com/Sharadox/email-web-library).
+This application is thin: routes (`src/app`), global styles (`src/style/global`), configuration, the contact form's server action (`src/action/contact-send`) and its bot protection (`src/instrumentation-client.ts`). Everything the site is made of lives in [`@sharadox/sharadox-web-library`](https://github.com/Sharadox/sharadox-web-library); generic pieces come from [`@sharadox/web-library`](https://github.com/Sharadox/web-library) and email from [`@sharadox/email-web-library`](https://github.com/Sharadox/email-web-library).
 
-- English/Portuguese at `/en` and `/pt`; the interactive WebGL globe's land dots are precomputed into `public/globe/land.bin` by `pnpm globe-points`.
-- Contact form: Amazon SES (SMTP, from contact@web.sharadox.com, the sending subdomain web.sharadox.com) → contact@sharadox.com, with honeypot, fill-time and rate-limit spam checks.
-- Search engines and AI: per-locale metadata, share images, JSON-LD, sitemap, robots, manifest and icons, `/llms.txt` (a plain summary for AI assistants) and `/.well-known/security.txt` (renewed for a year with every build).
+- English/Portuguese at `/en` and `/pt`; the interactive WebGL globe's land dots are precomputed into `public/source/globe/land.bin` (globe-web-library's `globe-land-points`).
+- Static files: every one is served under `/source/` (`public/source/`): the site's own (`globe/`, `portfolio/<project>/`) and the brand's, at their generated path, copied from `@sharadox/sharadox-brand-web-library` on every install by `brand-asset-copy` (`prepare`), as `brand-asset.json` lists them (git-ignored). Only the files the site uses are copied (owner's decision, 2026-12-13): `"all": true` would serve the whole set, about 134 MB stored with every Vercel deployment, and needs the owner's yes first. Only what browsers and crawlers look for at fixed addresses stays at the root: `/favicon.ico`, `/icon.svg`, `/apple-icon.png` (in `src/app`, byte copies of the brand's files, checked by `src/app/icon-unit-test.ts`), `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/.well-known/security.txt` and the license texts. The files' old addresses (`/icon-192.png`, `/icon-512.png`, `/icon-maskable-512.png`, `/profile-picture.png`, `/globe/land.bin`, `/portfolio/<project>/<file>.webp`) redirect temporarily (307) to the new ones (`next.config.ts`).
+- Contact form: Amazon SES (from communications@web.sharadox.com, the address of every automated email, the sending subdomain web.sharadox.com) → contact@sharadox.com, with Vercel BotID (free Basic check; `src/instrumentation-client.ts` protects the form's submissions to `/en` and `/pt`), honeypot, fill-time and rate-limit spam checks. Pages stay open to search engines and AI crawlers.
+- Share cards: every page has its own, the Next.js way: its segment's `opengraph-image.tsx` (`pageShareCard(path)` from `src/utility/page-share-card`, metadata-web-library's `pageShareImage`), drawn at build time with sharadox-web-library's `renderShareImage` (the slogan on the home page, the page's title and description in each language on the others), and Next.js names it in `og:image` and `twitter:image` (`/<locale><path>/opengraph-image?<hash>`); the home segment keeps a `twitter-image.tsx` too. The pages, their titles and descriptions come from sharadox-web-library's `content/page` (`sitePages`), which the pages' metadata reads too; `src/app/share-image-unit-test.ts` checks every page in the sitemap has a card. Next.js takes one alt text per file: the page's English title (the portfolio's name for its projects).
+- Search engines and AI: per-locale metadata, every page's own share card, JSON-LD, sitemap, robots, manifest and icons, `/llms.txt` (a plain summary for AI assistants) and `/.well-known/security.txt` (renewed for a year with every build).
 - A cookie panel that only tells: the site keeps just what it needs (language and style), so there is one button (Got It) and the details; the footer's Cookie Preferences reopens it. The footer also links Portugal's complaints book and names the consumer dispute resolution center (CIMAAL).
 
 ## Commands
 
-`pnpm development` · `pnpm verify` (everything continuous integration runs, cached by Turborepo) · `pnpm exec playwright test --update-snapshots` (accept intended visual changes)
+`pnpm development:start` · `pnpm verify` (everything continuous integration runs, cached by Turborepo) · `pnpm exec playwright test --update-snapshots` (accept intended visual changes)
 
 Visual regression tests freeze time with Playwright's clock, scroll through the page to trigger every reveal and mask the WebGL canvas.
 
@@ -31,8 +33,8 @@ Work on `<feature>.development`, merge it into `development` (squash), check it 
 
 ## Environment (Vercel)
 
-`EMAIL_SERVER_HOST`, `EMAIL_SERVER_PORT`, `EMAIL_SERVER_USERNAME`, `EMAIL_SERVER_PASSWORD` (Amazon SES SMTP credentials) and `EMAIL_SENDER_ADDRESS`; production and preview. Turborepo remote cache: `TURBO_REMOTE_CACHE_SIGNATURE_KEY`.
+`EMAIL_SERVER_AMAZON_SES_ROLE` and `EMAIL_SERVER_AMAZON_SES_REGION` (the project's Vercel OIDC role, no password) and `EMAIL_SENDER_ADDRESS` (`communications@web.sharadox.com`); production and preview. Turborepo remote cache: `TURBO_REMOTE_CACHE_SIGNATURE_KEY`.
 
 ## License
 
-The source is public so anyone can read and verify it, but it is **not open source**: Licença Sharadox de Código Verificável, versão 0.1.0 ([português](LICENCA.md), the binding text · [English translation](LICENSE.md)). The Sharadox name, brand and design are reserved.
+The source can be read and verified, but it is **not open source**: Licença de Código Verificável Sharadox (Sharadox Verifiable Source License), versão 0.3.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience. The Sharadox name, brand and design are reserved.

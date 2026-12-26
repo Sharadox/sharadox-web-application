@@ -1,0 +1,40 @@
+# Changelog
+
+What changed in each version of `@sharadox/sharadox-web-application`, newest first.
+
+## 0.2.0
+
+The Sharadox Account in the bar on every page: Sign In (signed out), the bell and the Avatar (signed in), read in the browser from account.sharadox.com on the same branch; the footer's Account link; privacy policy and cookie panel cover accounts (sharadox-web-library 0.60).
+
+## 0.1.6
+
+Portfolio project pages carry the "[icon] Sharadox / Portfolio" lockup in the bar ("[icon] / Portfolio" below 1280px) and on their share cards; home, license and privacy keep the logotype (sharadox-web-library 0.59, sharadox-brand-web-library 0.4).
+
+## 0.1.5
+
+Every page's share card is the owner-approved "Atlas" card (sharadox-web-library 0.58): the globe with white arcs from Almancil, the slogan or the page's title and description, sharadox.com.
+
+## 0.1.4
+
+Every page has its own share card with its title in each language, the Next.js way: each page segment's `opengraph-image.tsx` (`src/utility/page-share-card`, metadata-web-library's `pageShareImage`), which Next.js names in `og:image` and `twitter:image`; the home segment keeps its `twitter-image.tsx`, so `/<locale>/opengraph-image` and `twitter-image` stay the home page's card.
+
+## 0.1.3
+
+sharadox-web-library 0.56.1: the bar shows only the Sharadox icon at the phone menu width; the logo in the Sharadox brand color; every page's addresses on the branch's own domain.
+
+## 0.1.2
+
+The new Sharadox logotype in the bar and the footer, on the share image and in the emails, and the rounded icon on the social images (sharadox-web-library 0.56.0).
+
+## 0.1.1
+
+App icons from the new brand: the rounded Sharadox icon in white on black (favicon, Apple icon, manifest icons, profile picture).
+
+## 0.1.0
+
+- Sharadox website: globe hero, services, process, contact, SEO
+- Trigger first deploy
+- Adopt the Sharadox engineering standard; fix page overflow on phones
+- Pin Node 24.x so Vercel doesn't jump majors silently
+- Freeze the test clock so visual tests are deterministic
+- Preview branches, singular names, package-name imports, verifiable licence (#10)

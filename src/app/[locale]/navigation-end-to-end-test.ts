@@ -92,8 +92,10 @@ test("the open phone menu and the bar are one surface, from the top of the scree
   await expect(page.getByRole("banner")).not.toHaveCSS("border-bottom-color", "rgba(0, 0, 0, 0)");
 });
 
-test("the top bar fits its links at every width, and the menu takes over below 1200 pixels", async ({ page }) => {
-  for (const width of [1201, 1280, 1440]) {
+test("the top bar fits its links at every width, and the menu takes over at 1320 pixels and below", async ({
+  page,
+}) => {
+  for (const width of [1321, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/pt");
     const right = await page
@@ -104,7 +106,7 @@ test("the top bar fits its links at every width, and the menu takes over below 1
     expect(right, `at ${width}px`).toBeLessThanOrEqual(width);
     await expect(page.getByRole("banner").getByRole("link", { name: "Portefólio" })).toBeVisible();
   }
-  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.setViewportSize({ width: 1320, height: 800 });
   await expect(page.getByRole("button", { name: "Abrir menu" })).toBeVisible();
 });
 

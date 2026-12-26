@@ -1,0 +1,12 @@
+# sharadox-web-application
+
+> sharadox.com, Sharadox's own website: a thin Next.js site on @sharadox/sharadox-web-library (content, components, brand and actions live there).
+
+This file describes the repository itself, for language models and agents. The website serves its own llms.txt (src/app/llms.txt), about the site.
+
+- Repository: https://github.com/Sharadox/sharadox-web-application (Sharadox organization; main branch `index`, work on `<feature>.development` → `development` → `index`)
+- Agents: AGENTS.md (purpose, layout, commands, rules, how its specialist agent works); the workspace guide is https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md
+- Commands: pnpm install, pnpm test:unit, pnpm test:end-to-end, pnpm build, pnpm lint, pnpm type-check, pnpm verify
+- License: Sharadox Verifiable Source License (Licença de Código Verificável Sharadox) 0.3.0; LICENSE.md links the binding Portuguese text (source/license/portuguese.md) and the English translation (source/license/english.md)
+- Bot protection: src/instrumentation-client.ts calls form-web-library protectForms(["/en", "/pt"]) (Vercel BotID Basic, on Vercel only); the contact server action sendContact (sharadox-web-library sendContact → createContactSend) refuses BotID bots before counting or sending. Add a path there for any new page with a form.
+- Static files: every one under /source/ (public/source/): the site's own (globe/land.bin, portfolio/<project>/*.webp) and the brand's at their generated path (icon/rounded/black/brand/add/background/square/black/background/{192x192,512x512,index}.png), copied from @sharadox/sharadox-brand-web-library on install by brand-asset-copy (brand-asset.json; only what the site uses). Root: /favicon.ico, /icon.svg, /apple-icon.png (brand copies), /manifest.webmanifest, /robots.txt, /sitemap.xml, /llms.txt, /.well-known/security.txt. Old addresses (/icon-192.png, /icon-512.png, /icon-maskable-512.png, /profile-picture.png, /globe/land.bin, /portfolio/<project>/<file>.webp) redirect with 307.

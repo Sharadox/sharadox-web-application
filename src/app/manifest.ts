@@ -1,10 +1,13 @@
 import { webManifest } from "@sharadox/metadata-web-library/manifest";
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { SLOGAN } from "@sharadox/sharadox-web-library/content/slogan";
+import { BRAND_ICON } from "@sharadox/sharadox-web-application/content/static-file";
 
 /**
- * Installable, online only. The icons (SVG, 192 and 512 PNG, maskable) come from the current placeholder mark and are
- * redrawn once the final logo exists.
+ * Installable, online only. Every icon is the brand's own generated file (sharadox-brand-web-library
+ * icon/rounded/black/brand/add/background/square/black/background): `/icon.svg` (src/app, a copy of its index.svg),
+ * and the 192 and 512 PNGs served from /source/ (the 512 one also maskable: the mark is the middle half, inside the
+ * safe zone).
  */
 export default function manifest() {
   return webManifest({
@@ -12,5 +15,11 @@ export default function manifest() {
     description: SLOGAN[LOCALES.defaultLocale],
     backgroundColor: "#000000",
     themeColor: "#000000",
+    icons: [
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: `${BRAND_ICON}/192x192.png`, sizes: "192x192", type: "image/png" },
+      { src: `${BRAND_ICON}/512x512.png`, sizes: "512x512", type: "image/png" },
+      { src: `${BRAND_ICON}/512x512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
   });
 }

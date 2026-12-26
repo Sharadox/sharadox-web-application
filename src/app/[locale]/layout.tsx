@@ -13,6 +13,7 @@ import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { SITE } from "@sharadox/sharadox-web-library/content/site";
 import { SLOGAN } from "@sharadox/sharadox-web-library/content/slogan";
 import { STYLES } from "@sharadox/sharadox-web-library/content/style";
+import { ApplicationFrame } from "@sharadox/sharadox-web-library/component/application-frame";
 import { separated } from "@sharadox/web-library/text/separated";
 import "@sharadox/sharadox-web-application/style/global/index.scss";
 
@@ -26,7 +27,11 @@ export const viewport: Viewport = {
   colorScheme: "dark light",
 };
 
-export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+/**
+ * The site's metadata, for this layout and for the home page beside it (which re-exports it); the home page's share
+ * card (the slogan) is the opengraph-image beside it.
+ */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!LOCALES.isLocale(locale)) return {};
   return pageMetadata({
@@ -59,7 +64,8 @@ export default async function Layout({ children, params }: LayoutProps<"/[locale
         <StructuredData locale={locale} />
         {/* Every page scrolls smoothly, and its section links (SectionLink) glide through it. */}
         <SmoothScroll />
-        {children as ReactNode}
+        {/* The bar's account pieces (the Avatar's menu, the bell, their notifications) in Sharadox's look. */}
+        <ApplicationFrame locale={locale}>{children as ReactNode}</ApplicationFrame>
       </body>
     </html>
   );

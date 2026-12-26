@@ -3,6 +3,6 @@ import { definePlaywrightConfiguration } from "@sharadox/playwright-configuratio
 // Tests visit as someone who already answered the cookie panel; the consent suite starts from a fresh browser.
 export default definePlaywrightConfiguration({
   localStorage: {
-    consent: JSON.stringify({ version: 1, granted: { required: true }, date: "2026-11-10T00:00:00Z" }),
+    consent: JSON.stringify({ version: 2, granted: { required: true }, date: "2026-11-10T00:00:00Z" }),
   },
 });

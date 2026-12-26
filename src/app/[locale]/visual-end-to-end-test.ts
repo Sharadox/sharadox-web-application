@@ -12,6 +12,9 @@ for (const [path, style, name] of [
   test(`${name} looks right`, async ({ page }) => {
     if (style) await page.addInitScript((chosen) => localStorage.setItem("style", chosen), style);
     await prepareVisualSnapshot(page, path);
+    // The bar's account comes from the account site in the browser: once it answers (nobody signed in here), the
+    // Sign In button is there, in every shot alike.
+    await expect(page.getByRole("banner").getByRole("link", { name: /Sign In|Iniciar Sessão/ })).toBeAttached();
     await expect(page).toHaveScreenshot(`${name}.png`, {
       fullPage: true,
       // The canvas's container, not the canvas: its size comes from CSS alone, while the canvas is resized by script

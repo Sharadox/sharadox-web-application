@@ -12,3 +12,8 @@ playwright-report/
 .vercel
 turbo.json
 /coverage/
+# public/source/: the brand's files are copied there from @sharadox/sharadox-brand-web-library on every install
+# (brand-asset-copy, brand-asset.json); only the site's own folders are committed.
+/public/source/*
+!/public/source/globe/
+!/public/source/portfolio/
