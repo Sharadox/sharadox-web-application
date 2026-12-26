@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 import { describeConsumerNotices } from "@sharadox/test-web-library/consumer-notice-suite";
 import { describeSocialImages } from "@sharadox/test-web-library/social-image-suite";
@@ -47,11 +48,15 @@ describeShareCards({
 
 describeInstallability("/en");
 
-describeLocaleMemory({
-  browserLocale: "pt-PT",
-  automaticPath: "/pt",
-  switchName: "Idioma",
-  pick: { link: "EN", path: "/en" },
+test.describe(() => {
+  // Below 720px the language switch sits in the menu; the desktop run covers remembering the choice.
+  test.skip(({ isMobile }) => isMobile, "the language switch is in the menu on phones");
+  describeLocaleMemory({
+    browserLocale: "pt-PT",
+    automaticPath: "/pt",
+    switchName: "Idioma",
+    pick: { link: "EN", path: "/en" },
+  });
 });
 
 describeStyleMemory({
@@ -80,12 +85,20 @@ test("every redirect is temporary", async ({ request }) => {
   }
 });
 
+/** Picks a language in the bar, or in the menu below 720px, where the switch moves. */
+async function pickLanguage(page: Page, name: string) {
+  const menu = page.getByRole("banner").getByRole("button", { name: "Open menu" });
+  if (await menu.isVisible()) await menu.click();
+  const where = (await page.locator("#menu").isVisible()) ? page.locator("#menu") : page.getByRole("banner");
+  await where.getByRole("group", { name: "Language" }).getByRole("link", { name }).click();
+}
+
 test("switching language happens in place: no reload, no replayed entrance", async ({ page }) => {
   await page.goto("/en");
   await page.evaluate(() => Object.assign(window, { samePage: true }));
   await page.mouse.wheel(0, 1200);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
-  await page.getByRole("group", { name: "Language" }).getByRole("link", { name: "PT" }).click();
+  await pickLanguage(page, "PT");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("html")).toHaveAttribute("data-soft-navigation", "");
   expect(await page.evaluate(() => (window as unknown as { samePage?: boolean }).samePage)).toBe(true);
@@ -101,7 +114,7 @@ test("switching language keeps the reader on the same section", async ({ page })
   await page
     .locator("#process")
     .evaluate((section) => scrollTo({ top: section.getBoundingClientRect().top + scrollY - 80, behavior: "instant" }));
-  await page.getByRole("group", { name: "Language" }).getByRole("link", { name: "PT" }).click();
+  await pickLanguage(page, "PT");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("#process h2")).toBeInViewport();
 });
@@ -109,7 +122,7 @@ test("switching language keeps the reader on the same section", async ({ page })
 test("a chosen style stays when the language changes", async ({ page }) => {
   await page.goto("/en");
   await page.getByRole("radiogroup", { name: "Style" }).first().getByRole("radio", { name: "White" }).click();
-  await page.getByRole("group", { name: "Language" }).getByRole("link", { name: "PT" }).click();
+  await pickLanguage(page, "PT");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("html")).toHaveAttribute("data-style-color", "white");
 });
@@ -173,7 +186,7 @@ test("links that leave the site open in a new tab, and the footer's networks are
   const left = first!.x - box!.x;
   const right = box!.x + box!.width - (last!.x + last!.width);
   expect(Math.abs(left - right)).toBeLessThanOrEqual(2);
-  // The legal links two to a row, the last one alone centered under both.
+  // On a phone the legal links stand one to a row, each centered (two to a row leave Cookie Preferences too narrow).
   const legal = footer.getByRole("navigation", { name: "Legal" });
   const [area, lone] = await Promise.all([legal.boundingBox(), legal.locator("> *").last().boundingBox()]);
   expect(Math.abs(lone!.x - area!.x - (area!.x + area!.width - (lone!.x + lone!.width)))).toBeLessThanOrEqual(2);

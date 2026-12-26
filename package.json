@@ -74,7 +74,7 @@
     "@sharadox/metadata-web-library": "0.13.0-development.90",
     "@sharadox/pointer-web-library": "^0.3.3",
     "@sharadox/scroll-web-library": "^0.7.3",
-    "@sharadox/sharadox-web-library": "0.60.0-account.243",
+    "@sharadox/sharadox-web-library": "0.61.0-account.254",
     "@sharadox/style-web-library": "^0.3.1",
     "@sharadox/web-library": "0.12.1-development.75",
     "geist": "^1.9.2",
