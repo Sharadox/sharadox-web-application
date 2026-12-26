@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.2.1
+
+The bar's icons are 14 px; signed in, the Avatar sits in the Sign In button's box.
+
 ## 0.2.0
 
 The Sharadox Account in the bar on every page: Sign In (signed out), the bell and the Avatar (signed in), read in the browser from account.sharadox.com on the same branch; the footer's Account link; privacy policy and cookie panel cover accounts (sharadox-web-library 0.60).
