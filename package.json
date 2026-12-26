@@ -18,6 +18,7 @@
     "prepare": "turborepo-configuration next-js-application && brand-asset-copy && (husky || true)"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.0",
     "@resvg/resvg-js": "2.6.2",
     "@sharadox/brand-generator-web-library": "^0.3.1",
@@ -74,7 +75,7 @@
     "@sharadox/metadata-web-library": "^0.13.1",
     "@sharadox/pointer-web-library": "^0.5.1",
     "@sharadox/scroll-web-library": "^0.7.4",
-    "@sharadox/sharadox-web-library": "^0.61.0",
+    "@sharadox/sharadox-web-library": "0.61.1-development.271",
     "@sharadox/style-web-library": "^0.3.2",
     "@sharadox/web-library": "^0.12.1",
     "geist": "^1.9.2",
