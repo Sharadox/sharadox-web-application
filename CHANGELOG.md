@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.2.3
+
+Header logos by the owner's rule (2026-12-26): the plain owner logo, the same on phones, one link to the owner's home.
+
 ## 0.2.2
 
 No database code in the browser: the home page loads 80 KiB less JavaScript (20 KiB gzipped).
