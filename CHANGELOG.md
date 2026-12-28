@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.2.4
+
+Passkeys for micaelpires.com: /.well-known/webauthn lists the micaelpires.com sites of the same branch (WebAuthn Related Origin Requests); every /.well-known/ address keeps its path (next-js-configuration-web-library 0.3.3, internationalization-web-library 0.6.0).
+
 ## 0.2.3
 
 Header logos by the owner's rule (2026-12-26): the plain owner logo, the same on phones, one link to the owner's home.
