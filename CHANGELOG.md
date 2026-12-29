@@ -2,9 +2,13 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
-## 0.2.5
+## 0.2.6
 
 The account is hidden for now (owner's decision, 2026-12-29): no Sign In, bell, Avatar or Account link on any page; ACCOUNT_SHOWN in src/content/site-account brings it back.
+
+## 0.2.5
+
+Takes back 0.2.4's passkey related origins (/.well-known/webauthn) and its configuration updates while the encryption design is reviewed (owner's decision, 2026-12-29): the site is 0.2.3's again.
 
 ## 0.2.4
 
