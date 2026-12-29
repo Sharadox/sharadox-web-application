@@ -43,8 +43,9 @@ test("takes the address from outside, for the global 404", () => {
   expect(screen.getByRole("contentinfo").querySelector('a[hreflang="pt"]')!.getAttribute("href")).toBe("/pt");
 });
 
-test("leads the footer's Account link to Account Settings on the account site it is given", () => {
+test("shows nothing of the account while sharadox.com hides it: no Sign In, no Account link", () => {
   pathname.value = "/en/old-page";
   render(<NotFoundPage accountAddress={ACCOUNT} />);
-  expect(screen.getByRole("contentinfo").querySelector('a[href="' + ACCOUNT + '/en"]')!.textContent).toBe("Account");
+  expect(screen.queryByRole("link", { name: "Sign In" })).toBeNull();
+  expect(screen.getByRole("contentinfo").querySelector('a[href^="' + ACCOUNT + '"]')).toBeNull();
 });
