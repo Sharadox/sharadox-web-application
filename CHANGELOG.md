@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
+## 0.2.5
+
+Takes back 0.2.4's passkey related origins (/.well-known/webauthn) and its configuration updates while the encryption design is reviewed (owner's decision, 2026-12-29): the site is 0.2.3's again.
+
 ## 0.2.4
 
 Passkeys for micaelpires.com: /.well-known/webauthn lists the micaelpires.com sites of the same branch (WebAuthn Related Origin Requests); every /.well-known/ address keeps its path (next-js-configuration-web-library 0.3.3, internationalization-web-library 0.6.0).
