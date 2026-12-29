@@ -16,6 +16,14 @@ This application is thin: routes (`src/app`), global styles (`src/style/global`)
 - Search engines and AI: per-locale metadata, every page's own share card, JSON-LD, sitemap, robots, manifest and icons, `/llms.txt` (a plain summary for AI assistants) and `/.well-known/security.txt` (renewed for a year with every build).
 - A cookie panel that only tells: the site keeps just what it needs (language and style), so there is one button (Got It) and the details; the footer's Cookie Preferences reopens it. The footer also links Portugal's complaints book and names the consumer dispute resolution center (CIMAAL).
 
+## The account
+
+**Hidden for now** (owner's decision, 2026-12-29): only the plain websites are public, while the account site and the
+applications stay behind the Vercel team login. `ACCOUNT_SHOWN` in `src/content/site-account` is `false`, so no page
+shows the Sign In button, the bell, the Avatar or the footer's Account link: `siteAccount(locale, address)` gives each
+page's `PageFrame` the account site's `remoteAccount` only when it is shown, and otherwise Sharadox's own bar unchanged
+(`navigation: {}`, for which PageFrame draws no account). Setting it to `true` brings the account back on every page.
+
 ## Commands
 
 `pnpm development:start` · `pnpm verify` (everything continuous integration runs, cached by Turborepo) · `pnpm exec playwright test --update-snapshots` (accept intended visual changes)

@@ -11,6 +11,9 @@ import { PORTFOLIO } from "@sharadox/sharadox-web-library/content/portfolio";
 import { sitePage } from "@sharadox/sharadox-web-library/content/page";
 import { separated } from "@sharadox/web-library/text/separated";
 import { translate } from "@sharadox/internationalization-web-library/translate";
+import { siteAccount } from "@sharadox/sharadox-web-application/content/site-account";
+import { branchAddress } from "@sharadox/metadata-web-library/branch-address";
+import { SITE } from "@sharadox/sharadox-web-library/content/site";
 import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
 import { siteMetadata } from "@sharadox/sharadox-web-library/utility/site-metadata";
 
@@ -77,7 +80,7 @@ export default async function ProjectRoute({ params }: PageProps<"/[locale]/port
     ]),
   );
   return (
-    <PageFrame locale={locale} path={path}>
+    <PageFrame locale={locale} {...siteAccount(locale, branchAddress(SITE.accountUrl))} path={path}>
       <ProjectPage project={project} locale={locale} chapters={live} />
     </PageFrame>
   );
