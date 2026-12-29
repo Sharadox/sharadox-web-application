@@ -12,6 +12,9 @@ import { ServiceIndex } from "@sharadox/sharadox-web-library/component/service-i
 import { ServiceUnlisted } from "@sharadox/sharadox-web-library/component/service-unlisted";
 import { Services } from "@sharadox/sharadox-web-library/component/services";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
+import { siteAccount } from "@sharadox/sharadox-web-application/content/site-account";
+import { branchAddress } from "@sharadox/metadata-web-library/branch-address";
+import { SITE } from "@sharadox/sharadox-web-library/content/site";
 import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
 
 // The home page's metadata is the site's own (see the layout).
@@ -20,7 +23,11 @@ export { generateMetadata } from "@sharadox/sharadox-web-application/app/[locale
 export default async function Page({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
   return (
-    <PageFrame locale={locale} aside={<SectionIndicator locale={locale} />}>
+    <PageFrame
+      locale={locale}
+      {...siteAccount(locale, branchAddress(SITE.accountUrl))}
+      aside={<SectionIndicator locale={locale} />}
+    >
       <Hero locale={locale} />
       <ServiceIndex locale={locale} />
       <About locale={locale} />
