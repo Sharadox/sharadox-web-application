@@ -5,7 +5,6 @@ import { describeSocialImages } from "@sharadox/test-web-library/social-image-su
 import { SOCIAL_IMAGES } from "@sharadox/metadata-web-library/social-image";
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { describeInstallability } from "@sharadox/test-web-library/installability-suite";
-import { describeLocaleMemory, describeStyleMemory } from "@sharadox/test-web-library/preference-suite";
 import { describeSearchEngine } from "@sharadox/test-web-library/search-engine-suite";
 import { describeShareCards } from "@sharadox/test-web-library/share-card-suite";
 import { translate } from "@sharadox/internationalization-web-library/translate";
@@ -22,6 +21,8 @@ describeSearchEngine({
     { path: "/en/license", language: "en", heading: "Sharadox Verifiable Source License" },
     { path: "/en/privacy", language: "en", heading: "Privacy Policy" },
     { path: "/pt/privacy", language: "pt", heading: "Política de Privacidade" },
+    { path: "/en/portfolio", language: "en", heading: "Work that speaks for itself." },
+    { path: "/pt/sign-in", language: "pt", heading: "Iniciar Sessão" },
   ],
   routes: [
     "/llms.txt",
@@ -48,24 +49,61 @@ describeShareCards({
 
 describeInstallability("/en");
 
-test.describe(() => {
-  // Below 720px the language switch sits in the menu; the desktop run covers remembering the choice.
-  test.skip(({ isMobile }) => isMobile, "the language switch is in the menu on phones");
-  describeLocaleMemory({
-    browserLocale: "pt-PT",
-    automaticPath: "/pt",
-    switchName: "Idioma",
-    pick: { link: "EN", path: "/en" },
-  });
+/** Opens the header's Settings, where the color, the corners, the language and the cookie settings live. */
+async function openSettings(page: Page) {
+  // Scrolled down, the header hides: a little scroll up shows it again, as a visitor would.
+  const header = page.getByRole("banner");
+  if ((await header.getAttribute("data-hidden")) !== null) {
+    // The wheel, as smooth scrolling hears it (a script's scroll can be taken back by it).
+    await page.mouse.move(200, 400);
+    await expect(async () => {
+      await page.mouse.wheel(0, -60);
+      await expect(header).not.toHaveAttribute("data-hidden", "", { timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
+  }
+  const button = page.getByRole("banner").getByRole("button", { name: /^(Settings|Definições)$/ });
+  await button.click();
+  return page.getByRole("dialog", { name: /^(Settings|Definições)$/ });
+}
+
+/** Picks a language in the header's Settings, the same on every screen. */
+async function pickLanguage(page: Page, name: string) {
+  const settings = await openSettings(page);
+  await settings.getByRole("combobox", { name: /^(Language|Idioma)$/ }).click();
+  await page.getByRole("option", { name }).click();
+}
+
+test("the language follows the browser until the visitor picks one, then is remembered", async ({ browser }) => {
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, locale: "pt-PT" });
+  const page = await context.newPage();
+  const settled = { timeout: 15_000 };
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/pt$/, settled);
+  await page.waitForLoadState("load");
+  await page.getByRole("dialog", { name: "Cookies" }).getByRole("button").first().click();
+  await pickLanguage(page, "English");
+  await expect(page).toHaveURL(/\/en$/, settled);
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/en$/, settled);
+  await context.close();
 });
 
-describeStyleMemory({
-  path: "/en",
-  attribute: "data-style-color",
-  switchName: "Style",
-  colorScheme: "light",
-  initial: "black",
-  pick: { radio: "White", style: "white" },
+test("the color starts on the system's, and the color and corners chosen are remembered", async ({ browser }) => {
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, colorScheme: "dark" });
+  const page = await context.newPage();
+  const html = page.locator("html");
+  await page.goto("/en");
+  await expect(html).toHaveAttribute("data-style-color", "black");
+  await expect(html).toHaveAttribute("data-style-corner", "rounded");
+  const settings = await openSettings(page);
+  await settings.getByRole("radiogroup", { name: "Color" }).getByRole("radio", { name: "White" }).click();
+  await settings.getByRole("radiogroup", { name: "Corners" }).getByRole("radio", { name: "Square" }).click();
+  await expect(html).toHaveAttribute("data-style-color", "white");
+  await expect(html).toHaveAttribute("data-style-corner", "square");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-style-color", "white");
+  await expect(html).toHaveAttribute("data-style-corner", "square");
+  await context.close();
 });
 
 test("page titles carry the whole slogan, full stop included", async ({ page }) => {
@@ -85,20 +123,12 @@ test("every redirect is temporary", async ({ request }) => {
   }
 });
 
-/** Picks a language in the bar, or in the menu below 720px, where the switch moves. */
-async function pickLanguage(page: Page, name: string) {
-  const menu = page.getByRole("banner").getByRole("button", { name: "Open menu" });
-  if (await menu.isVisible()) await menu.click();
-  const where = (await page.locator("#menu").isVisible()) ? page.locator("#menu") : page.getByRole("banner");
-  await where.getByRole("group", { name: "Language" }).getByRole("link", { name }).click();
-}
-
 test("switching language happens in place: no reload, no replayed entrance", async ({ page }) => {
   await page.goto("/en");
   await page.evaluate(() => Object.assign(window, { samePage: true }));
   await page.mouse.wheel(0, 1200);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
-  await pickLanguage(page, "PT");
+  await pickLanguage(page, "Português");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("html")).toHaveAttribute("data-soft-navigation", "");
   expect(await page.evaluate(() => (window as unknown as { samePage?: boolean }).samePage)).toBe(true);
@@ -114,15 +144,17 @@ test("switching language keeps the reader on the same section", async ({ page })
   await page
     .locator("#process")
     .evaluate((section) => scrollTo({ top: section.getBoundingClientRect().top + scrollY - 80, behavior: "instant" }));
-  await pickLanguage(page, "PT");
+  await pickLanguage(page, "Português");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("#process h2")).toBeInViewport();
 });
 
 test("a chosen style stays when the language changes", async ({ page }) => {
   await page.goto("/en");
-  await page.getByRole("radiogroup", { name: "Style" }).first().getByRole("radio", { name: "White" }).click();
-  await pickLanguage(page, "PT");
+  const settings = await openSettings(page);
+  await settings.getByRole("radiogroup", { name: "Color" }).getByRole("radio", { name: "White" }).click();
+  await page.keyboard.press("Escape");
+  await pickLanguage(page, "Português");
   await expect(page).toHaveURL(/\/pt$/);
   await expect(page.locator("html")).toHaveAttribute("data-style-color", "white");
 });
@@ -154,7 +186,9 @@ test("the footer leads to the privacy policy", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Política de Privacidade");
 });
 
-test("the cookie panel only tells, once, and Cookie Preferences shows the details", async ({ browser }) => {
+test("the cookie panel only tells, once, and Cookie Settings shows the details, the layout's storage too", async ({
+  browser,
+}) => {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
   const page = await context.newPage();
   await page.goto("/en");
@@ -164,32 +198,26 @@ test("the cookie panel only tells, once, and Cookie Preferences shows the detail
   await expect(panel).toBeHidden();
   await page.reload();
   await expect(panel).toBeHidden();
-  await page.getByRole("contentinfo").getByRole("button", { name: "Cookie Preferences" }).click();
+  await page.getByRole("contentinfo").getByRole("button", { name: "Cookie Settings" }).click();
   await expect(panel.getByText(/Your language/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  // The header's Settings open it too.
+  await (await openSettings(page)).getByRole("button", { name: "Cookie Settings" }).click();
+  await expect(panel.getByText(/Your language/)).toBeVisible();
+  await expect(panel.getByText(/communications you read or deleted/)).toBeVisible();
   await context.close();
 });
 
 describeSocialImages({ locales: LOCALES.locales, images: SOCIAL_IMAGES });
 
-test("links that leave the site open in a new tab, and the footer's networks are centered", async ({ page }) => {
+test("links that leave the site open in a new tab", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/en");
   const footer = page.getByRole("contentinfo");
   for (const name of ["Review us on Google", "contact@sharadox.com", "Livro de Reclamações (Complaints Book)"])
     await expect(footer.getByRole("link", { name }).first()).toHaveAttribute("target", "_blank");
-  const networks = footer.getByRole("navigation", { name: "Sharadox elsewhere" });
-  const [box, first, last] = await Promise.all([
-    networks.boundingBox(),
-    networks.getByRole("link").first().boundingBox(),
-    networks.getByRole("link").last().boundingBox(),
-  ]);
-  const left = first!.x - box!.x;
-  const right = box!.x + box!.width - (last!.x + last!.width);
-  expect(Math.abs(left - right)).toBeLessThanOrEqual(2);
-  // On a phone the legal links stand one to a row, each centered (two to a row leave Cookie Preferences too narrow).
-  const legal = footer.getByRole("navigation", { name: "Legal" });
-  const [area, lone] = await Promise.all([legal.boundingBox(), legal.locator("> *").last().boundingBox()]);
-  expect(Math.abs(lone!.x - area!.x - (area!.x + area!.width - (lone!.x + lone!.width)))).toBeLessThanOrEqual(2);
+  for (const link of await footer.getByRole("navigation", { name: "Sharadox elsewhere" }).getByRole("link").all())
+    await expect(link).toHaveAttribute("target", "_blank");
 });
 
 describeConsumerNotices("/pt");

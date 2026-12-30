@@ -146,18 +146,17 @@ test("the sections come in order, the invitation for unlisted ideas after the ca
   ]);
 });
 
-test("on a wide screen, the hero's copy sits in the middle of the space under the bar, the globe beside it", async ({
-  page,
-}) => {
+test("on a wide screen, the hero's copy sits in the middle of the hero, the globe beside it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en");
   // Once the entrance has played (the globe grows in), measure.
   await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
   await page.waitForTimeout(2000);
   const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
+  const hero = await box("#home");
   const copy = await box("#home > div[class*='copy']");
   const shortcuts = await box("nav[aria-label='Services']");
   const globe = await box("#home > div[class*='globe']");
-  expect(Math.abs(copy.y - 64 - (shortcuts.y - copy.y - copy.height))).toBeLessThanOrEqual(2);
+  expect(Math.abs(copy.y - hero.y - (shortcuts.y - copy.y - copy.height))).toBeLessThanOrEqual(2);
   expect(Math.abs(copy.y + copy.height / 2 - (globe.y + globe.height / 2))).toBeLessThanOrEqual(2);
 });

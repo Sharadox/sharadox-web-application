@@ -12,8 +12,9 @@ import { StructuredData } from "@sharadox/sharadox-web-library/component/structu
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { SITE } from "@sharadox/sharadox-web-library/content/site";
 import { SLOGAN } from "@sharadox/sharadox-web-library/content/slogan";
-import { STYLES } from "@sharadox/sharadox-web-library/content/style";
-import { ApplicationFrame } from "@sharadox/sharadox-web-library/component/application-frame";
+import { INTERFACE, SITE_STYLES } from "@sharadox/sharadox-web-library/content/interface";
+import { InterfaceStyle } from "@sharadox/sharadox-design-web-library/interface-style";
+import { SiteLayout } from "@sharadox/sharadox-web-library/component/site-layout";
 import { separated } from "@sharadox/web-library/text/separated";
 import "@sharadox/sharadox-web-application/style/global/index.scss";
 
@@ -57,15 +58,16 @@ export default async function Layout({ children, params }: LayoutProps<"/[locale
       suppressHydrationWarning
     >
       <head>
-        <StyleScript configuration={STYLES} />
+        <StyleScript configuration={SITE_STYLES} />
+        <InterfaceStyle configuration={INTERFACE} />
         <LocaleTransitionStyle />
       </head>
       <body id="top">
         <StructuredData locale={locale} />
         {/* Every page scrolls smoothly, and its section links (SectionLink) glide through it. */}
         <SmoothScroll />
-        {/* The bar's account pieces (the Avatar's menu, the bell, their notifications) in Sharadox's look. */}
-        <ApplicationFrame locale={locale}>{children as ReactNode}</ApplicationFrame>
+        {/* The one layout (owner's design, 2026-12-30): header, page, footer; kept while the pages change. */}
+        <SiteLayout locale={locale}>{children as ReactNode}</SiteLayout>
       </body>
     </html>
   );
