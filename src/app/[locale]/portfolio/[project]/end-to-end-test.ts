@@ -46,9 +46,10 @@ test("the project's page shows a few of the site's parts, each explained and liv
   await expect(page.locator("main [data-guest]")).toHaveCount(5);
   await expect(page.getByText("Live · luispiresdecor.com")).toHaveCount(5);
   await expect(page.getByText("How it works")).toHaveCount(5);
-  // Each part runs across the whole page, as wide as on the client's own site.
+  // Each part runs across the whole content, between its columns (the content's 16 of padding aside).
+  const content = await page.locator("main").evaluate((main) => main.clientWidth - 32);
   for (const part of await page.locator("main [data-guest]").all())
-    expect((await part.boundingBox())!.width).toBe(page.viewportSize()!.width);
+    expect(Math.round((await part.boundingBox())!.width)).toBe(content);
   // Their photos load from the client's own site.
   const photo = page.locator("[data-guest] img").first();
   await photo.scrollIntoViewIfNeeded();
@@ -89,7 +90,7 @@ test("the project's page shows a few of the site's parts, each explained and liv
   await expect(page.getByRole("link", { name: "See the Project" })).toBeInViewport({ timeout: 10_000 });
 });
 
-test("on phones, the fabric studio's cushion sticks right under the bar, and the end's buttons are centered", async ({
+test("on phones, the fabric studio's cushion sticks right under the header, or the screen's top while it hides, and the end's buttons are centered", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -112,16 +113,21 @@ test("on phones, the fabric studio's cushion sticks right under the bar, and the
     await steady(() => element.scrollHeight);
     const sticky = [...element.querySelectorAll("*")].find((child) => getComputedStyle(child).position === "sticky");
     const start = element.getBoundingClientRect().top + scrollY;
-    const seen: number[] = [];
+    const header = document.querySelector("header")!;
+    const seen: { top: number; under: number }[] = [];
     for (let y = 0; y < element.scrollHeight; y += 80) {
       scrollTo(0, start + y);
       await steady(() => Math.round(scrollY * 10 + sticky!.getBoundingClientRect().top));
-      seen.push(Math.round(sticky!.getBoundingClientRect().top));
+      const offset = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--application-header-offset"),
+      );
+      seen.push({ top: Math.round(sticky!.getBoundingClientRect().top), under: Math.round(offset || 0) });
     }
-    return seen;
+    return { seen, header: header.offsetHeight };
   });
-  expect(tops.filter((top) => top === 65).length).toBeGreaterThan(2);
-  expect(Math.min(...tops.filter((top) => top > 0))).toBe(65);
+  // Stuck for a while: at the header's offset (its height while it shows, 0 while it hides).
+  const stuck = tops.seen.filter(({ top, under }) => top === under);
+  expect(stuck.length).toBeGreaterThan(2);
   const actions = page.getByRole("link", { name: "Visit luispiresdecor.com" }).locator("xpath=..");
   const [box, first, last] = await Promise.all([
     actions.boundingBox(),
@@ -142,7 +148,14 @@ test("a project's earlier address leads to its current one, temporarily", async 
 test("every page, the Portfolio's too, carries the plain Sharadox logotype, 28 pixels high and the same on phones (owner's rule, 2026-12-26)", async ({
   page,
 }) => {
-  for (const path of ["/en/portfolio/luis-pires-decor-website-and-rebranding", "/en", "/en/license", "/en/privacy"]) {
+  for (const path of [
+    "/en/portfolio/luis-pires-decor-website-and-rebranding",
+    "/en/portfolio",
+    "/en",
+    "/en/license",
+    "/en/privacy",
+    "/en/sign-in",
+  ]) {
     await page.goto(path);
     const logo = page.locator("header").first().getByRole("link", { name: "Sharadox Home", exact: true });
     await expect(logo).toHaveAttribute("href", "/en");
