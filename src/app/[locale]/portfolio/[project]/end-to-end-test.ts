@@ -46,8 +46,8 @@ test("the project's page shows a few of the site's parts, each explained and liv
   await expect(page.locator("main [data-guest]")).toHaveCount(5);
   await expect(page.getByText("Live · luispiresdecor.com")).toHaveCount(5);
   await expect(page.getByText("How it works")).toHaveCount(5);
-  // Each part runs across the whole content, between its columns (the content's 16 of padding aside).
-  const content = await page.locator("main").evaluate((main) => main.clientWidth - 32);
+  // Each part runs across the whole content, between its columns' lines (the project page is full bleed).
+  const content = await page.locator("main").evaluate((main) => main.clientWidth);
   for (const part of await page.locator("main [data-guest]").all())
     expect(Math.round((await part.boundingBox())!.width)).toBe(content);
   // Their photos load from the client's own site.
