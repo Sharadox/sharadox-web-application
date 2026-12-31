@@ -195,12 +195,15 @@ test("the column lines meet the header's and the footer's lines on every page, a
             gapAbove: box.top + scrollY - (header.bottom + scrollY),
             gapBelow: footer.top + scrollY - (box.bottom + scrollY),
             outerLines: [style.borderLeftWidth, style.borderRightWidth, style.borderLeftStyle],
+            touching:
+              box.left <= 0.5 && box.right >= document.querySelector("header")!.nextElementSibling!.clientWidth - 0.5,
             columns: columns.map((column) => [column.top - box.top, column.bottom - box.bottom]),
           };
         });
         expect(lines.gapAbove, at).toBeCloseTo(0, 1);
         expect(lines.gapBelow, at).toBeCloseTo(0, 1);
-        expect(lines.outerLines, at).toEqual(["1px", "1px", "solid"]);
+        // Its outer lines only while it doesn't touch the screen's edges (round six).
+        expect(lines.outerLines, at).toEqual(lines.touching ? ["0px", "0px", "solid"] : ["1px", "1px", "solid"]);
         for (const [top, bottom] of lines.columns) {
           expect(top, at).toBeCloseTo(0, 1);
           expect(bottom, at).toBeCloseTo(0, 1);

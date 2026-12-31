@@ -152,7 +152,8 @@ test("the local navigation opens a project's submenu, with a way back to the Por
   await local.getByRole("link", { name: "Overview" }).click();
   await expect(page).toHaveURL(new RegExp(`${PROJECT}$`));
   await expect(local.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
-  await local.getByRole("button", { name: "Back to Portfolio" }).click();
+  // The way back: an arrow before the column's small title, the project's name.
+  await page.locator("aside[data-side='start']").getByRole("button", { name: "Back to Portfolio" }).click();
   await expect(local.getByRole("link", { name: "All Projects" })).toBeVisible();
 });
 
@@ -161,7 +162,9 @@ test("arriving on a page inside a submenu opens the submenu there", async ({ pag
   await page.goto(PROJECT);
   const local = page.getByRole("navigation", { name: "Portfolio" });
   await expect(local.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
-  await expect(local.getByRole("button", { name: "Back to Portfolio" })).toBeVisible();
+  await expect(
+    page.locator("aside[data-side='start']").getByRole("button", { name: "Back to Portfolio" }),
+  ).toBeVisible();
 });
 
 test("the side columns fold, hide, resize by their border, reset on a double click, and are remembered", async ({
@@ -302,7 +305,7 @@ test("in right-to-left text the layout mirrors: the local navigation at the righ
   expect(start.x).toBeGreaterThan(end.x);
   // Its outer edge at the wrapper's (1280, centered).
   expect(start.x + start.width).toBe(COMPUTER.width - (COMPUTER.width - 1280) / 2);
-  const logo = await box(page, "header a");
+  const logo = await box(page, "header a[class*=wordmark]");
   // The logotype at the wrapper's right, lined up with the local navigation.
   expect(Math.round(logo.x + logo.width)).toBe(Math.round(start.x + start.width - 16));
   // Dragging the local navigation's border leftwards widens it.
