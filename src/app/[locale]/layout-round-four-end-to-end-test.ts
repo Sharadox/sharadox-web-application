@@ -28,12 +28,13 @@ async function readRightToLeft(page: Page) {
 
 /** The pointer of the open dropdown and its button's and panel's boxes. */
 async function pointerOf(page: Page, button: Locator) {
-  const pointer = page.locator("[data-floating-pointer]:not([data-leaving])");
-  await expect(pointer).toHaveAttribute("data-side", "top");
+  const frame = page.locator("[data-floating-frame]:not([data-leaving])");
+  await expect(frame).toHaveAttribute("data-top-layer-side", "top");
+  const pointer = frame.locator(":scope > [data-floating-pointer]");
   await page.waitForTimeout(400);
   const own = (await pointer.boundingBox())!;
   const trigger = (await button.boundingBox())!;
-  const panel = (await page.locator("[popover][role=dialog]:popover-open").boundingBox())!;
+  const panel = (await page.locator("[popover]:popover-open > [role=dialog]").boundingBox())!;
   return { own, trigger, panel };
 }
 
@@ -84,8 +85,10 @@ test("dropdowns have a pointer aiming at their button, in their line's color, al
       expect(Math.abs(own.y + own.height - panel.y), at).toBeLessThanOrEqual(1);
       expect(own.y, at).toBeGreaterThanOrEqual(trigger.y + trigger.height);
       const colors = await page.evaluate(() => {
-        const shape = document.querySelector("[data-floating-pointer] > span")!;
-        const box = document.querySelector("[popover][role=dialog]:popover-open")!;
+        const shape = document.querySelector(
+          "[data-floating-frame]:not([data-leaving]) > [data-floating-pointer] > span",
+        )!;
+        const box = document.querySelector("[popover]:popover-open > [role=dialog]")!;
         return [getComputedStyle(shape).backgroundColor, getComputedStyle(box).outlineColor];
       });
       expect(colors[0], at).toBe(colors[1]);
@@ -123,8 +126,9 @@ test("the pointer's tip follows the corner style: sharp square, a little rounded
     await page.waitForTimeout(100);
     tips[corner] = await page.evaluate(
       () =>
-        getComputedStyle(document.querySelector("[data-floating-pointer]:not([data-leaving]) > span")!)
-          .borderTopLeftRadius,
+        getComputedStyle(
+          document.querySelector("[data-floating-frame]:not([data-leaving]) > [data-floating-pointer] > span")!,
+        ).borderTopLeftRadius,
     );
     await page.keyboard.press("Escape");
   }
@@ -143,7 +147,7 @@ test("everything floating is on the glassy surface: the dropdowns, the phone men
   await page.goto("/en");
   const glass = [expect.stringMatching(/0\.85\)$/), "blur(16px)"];
   await page.getByRole("banner").getByRole("button", { name: "Legal", exact: true }).click();
-  expect(await page.locator("[popover][role=dialog]:popover-open").evaluate(surface, null)).toEqual(glass);
+  expect(await page.locator("[popover]:popover-open > [role=dialog]").evaluate(surface, null)).toEqual(glass);
   await page.keyboard.press("Escape");
   // A dialog: Delete All's question.
   const bell = page.getByRole("banner").getByRole("button", { name: /^Communications/ });

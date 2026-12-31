@@ -10,8 +10,9 @@
   --maximum-width: 100%;
   /* The header sits above the page, never over it: no room kept for a fixed bar, and no reading width. */
   --page-bar-room: 0px;
-  --page-top-room: clamp(40px, 6vw, 72px);
-  --hero-top-room: 32px;
+  /* The framed sections start on the header's line (full bleed): the room above their words keeps the content's 16. */
+  --page-top-room: calc(16px + clamp(40px, 6vw, 72px));
+  --hero-top-room: 48px;
   --reading-width: none;
 }
 *,
