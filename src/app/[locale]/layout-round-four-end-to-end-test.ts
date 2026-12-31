@@ -272,6 +272,10 @@ test("the side columns' phone buttons are the same three bars, popping in once t
 test("the communications count pops out the way it popped in when nothing is left unread", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/en");
+  // The announcement bar comes in once the page runs: wait until it has settled, or it moves what is clicked.
+  await page
+    .locator("[data-announcement-bar]")
+    .evaluate((bar) => Promise.all(bar.getAnimations().map((animation) => animation.finished)));
   const bell = page.getByRole("banner").getByRole("button", { name: /^Communications/ });
   const count = bell.locator("[data-indicator]");
   await expect(count).toHaveText("2");
