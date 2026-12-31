@@ -296,6 +296,10 @@ test("sticky parts follow the header: under it while it shows, at the top while 
   await page.setViewportSize(COMPUTER);
   await page.goto("/en");
   await page.waitForLoadState("load");
+  // The announcement bar comes in once the page runs: wait until it has settled, or it moves what is measured or clicked.
+  await page
+    .locator("[data-announcement-bar]")
+    .evaluate((bar) => Promise.all(bar.getAnimations().map((animation) => animation.finished)));
   const title = page.locator("[class*=shortcut][class*=title]").first();
   const headerHeight = (await page.getByRole("banner").boundingBox())!.height;
   const column = await title.evaluate((element) => element.parentElement!.getBoundingClientRect().top + scrollY);

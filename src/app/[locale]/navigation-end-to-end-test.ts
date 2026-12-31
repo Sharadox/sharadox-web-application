@@ -60,6 +60,10 @@ test("the header holds the logotype, the global navigation and three 32 pixel sq
 
 test("Sign In leads to the site's own sign-in page, which says the account is coming", async ({ page }) => {
   await page.goto("/en");
+  // The announcement bar comes in once the page runs: wait until it has settled, or it moves what is measured or clicked.
+  await page
+    .locator("[data-announcement-bar]")
+    .evaluate((bar) => Promise.all(bar.getAnimations().map((animation) => animation.finished)));
   await page.getByRole("banner").getByRole("link", { name: "Sign In" }).click();
   await expect(page).toHaveURL(/\/en\/sign-in$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign In");
@@ -68,6 +72,10 @@ test("Sign In leads to the site's own sign-in page, which says the account is co
 test("the corners of the header's buttons follow the corner style", async ({ page }) => {
   await page.setViewportSize(COMPUTER);
   await page.goto("/en");
+  // The announcement bar comes in once the page runs: wait until it has settled, or it moves what is measured or clicked.
+  await page
+    .locator("[data-announcement-bar]")
+    .evaluate((bar) => Promise.all(bar.getAnimations().map((animation) => animation.finished)));
   const settings = page.getByRole("banner").getByRole("button", { name: "Settings", exact: true });
   const radius = () => settings.evaluate((element) => getComputedStyle(element).borderTopLeftRadius);
   const rounded = await radius();
