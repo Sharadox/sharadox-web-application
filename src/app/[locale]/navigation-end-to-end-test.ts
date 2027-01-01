@@ -47,8 +47,11 @@ test("the header holds the logotype, the global navigation and three 32 pixel sq
   await expect(navigation.getByRole("link", { name: "Home" })).toBeVisible();
   // A page inside a dropdown marks the dropdown as chosen.
   await expect(navigation.getByRole("button", { name: "Legal" })).toHaveAttribute("data-state", "active");
-  for (const name of ["Settings", /^Communications/, "Sign In"]) {
-    const button = header.getByRole(name === "Sign In" ? "link" : "button", { name });
+  for (const name of ["Settings", /^Communications/, "Account"]) {
+    const button = header.getByRole(name === "Account" ? "link" : "button", {
+      name,
+      exact: name !== "Account" ? undefined : true,
+    });
     const size = (await button.boundingBox())!;
     expect([size.width, size.height]).toEqual([32, 32]);
   }
@@ -58,15 +61,15 @@ test("the header holds the logotype, the global navigation and three 32 pixel sq
   await expect(page).toHaveURL(/\/en\/license$/);
 });
 
-test("Sign In leads to the site's own sign-in page, which says the account is coming", async ({ page }) => {
+test("Account leads to the site's own Account page, which says the account is coming", async ({ page }) => {
   await page.goto("/en");
   // The announcement bar comes in once the page runs: wait until it has settled, or it moves what is measured or clicked.
   await page
     .locator("[data-announcement-bar]")
     .evaluate((bar) => Promise.all(bar.getAnimations().map((animation) => animation.finished)));
-  await page.getByRole("banner").getByRole("link", { name: "Sign In" }).click();
-  await expect(page).toHaveURL(/\/en\/sign-in$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign In");
+  await page.getByRole("banner").getByRole("link", { name: "Account" }).click();
+  await expect(page).toHaveURL(/\/en\/account$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Account");
 });
 
 test("the corners of the header's buttons follow the corner style", async ({ page }) => {
@@ -121,7 +124,7 @@ test("on a phone the global navigation moves into the menu, the end's buttons st
     await expect(header.getByRole("navigation", { name: "Main" })).toBeHidden();
     for (const name of ["Settings", /^Communications/])
       await expect(header.getByRole("button", { name })).toBeVisible();
-    await expect(header.getByRole("link", { name: "Sign In" })).toBeVisible();
+    await expect(header.getByRole("link", { name: "Account" })).toBeVisible();
     // Nothing spills past the screen's edge.
     const right = await header.evaluate((banner) =>
       Math.max(...[...banner.querySelectorAll("*")].map((element) => element.getBoundingClientRect().right)),
@@ -420,7 +423,7 @@ test("the header's icon buttons and cut words show their names in the browser's 
   await page.goto("/en/privacy");
   const header = page.getByRole("banner");
   await expect(header.getByRole("button", { name: "Settings", exact: true })).toHaveAttribute("title", "Settings");
-  await expect(header.getByRole("link", { name: "Sign In" })).toHaveAttribute("title", "Sign In");
+  await expect(header.getByRole("link", { name: "Account" })).toHaveAttribute("title", "Account");
   const outline = page.getByRole("navigation", { name: "On This Page" });
   const cut = outline.getByText(/^Transfers Outside/);
   await expect(cut).toHaveAttribute("title", /^Transfers Outside the European/);
@@ -428,7 +431,7 @@ test("the header's icon buttons and cut words show their names in the browser's 
   await expect(outline.getByText("Your Rights")).not.toHaveAttribute("title", /.*/);
 });
 
-test("Settings: color and corners as icon choices, and Hide Header on Scroll, on at first, turning the hiding off", async ({
+test("Settings: color and corners as icon choices, and Hide Header on Scroll, turned on, turning the hiding off", async ({
   page,
 }) => {
   await page.setViewportSize(COMPUTER);
@@ -506,8 +509,8 @@ test("on a very wide screen the page is wrapped at 1280: the header's contents, 
   expect(local.x).toBe(side);
   const title = (await page.locator("aside[data-side='start']").getByText("Legal", { exact: true }).boundingBox())!;
   expect(title.x).toBe(side + 16);
-  const signIn = (await header.getByRole("link", { name: "Sign In" }).boundingBox())!;
-  expect(signIn.x + signIn.width).toBe(WIDE.width - side - 16);
+  const account = (await header.getByRole("link", { name: "Account" }).boundingBox())!;
+  expect(account.x + account.width).toBe(WIDE.width - side - 16);
   const outline = (await page.locator("aside[data-side='end']").boundingBox())!;
   expect(outline.x + outline.width).toBe(WIDE.width - side);
   // The footer's contents are wrapped too.

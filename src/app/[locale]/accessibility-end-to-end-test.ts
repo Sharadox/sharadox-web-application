@@ -4,7 +4,17 @@ import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 // What Lighthouse's accessibility audit checks (axe), on the site's own pages, in both styles. Two names are left out
 // for now: landmark-unique (the legal pages' local navigation and the footer's legal links share the name "Legal"; Lighthouse
 // doesn't check it) and the portfolio's project pages (they run the client libraries' components live).
-for (const path of ["/en", "/pt", "/en/privacy", "/en/license", "/en/portfolio", "/en/sign-in"])
+for (const path of [
+  "/en",
+  "/pt",
+  "/en/privacy",
+  "/en/license",
+  "/en/portfolio",
+  "/en/account",
+  "/en/design",
+  "/en/design/font",
+  "/en/design/component/communication-menu",
+])
   for (const scheme of ["dark", "light"] as const)
     test(`${path} passes the accessibility checks in the ${scheme} style`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });

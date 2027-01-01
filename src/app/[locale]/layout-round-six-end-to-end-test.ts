@@ -12,7 +12,7 @@ const JUST_WIDER = { width: 1300, height: 800 };
 const WIDE = { width: 2560, height: 1200 };
 
 const PROJECT = "/en/portfolio/luis-pires-decor-website-and-rebranding";
-const PAGES = ["/en", "/en/portfolio", PROJECT, "/en/privacy", "/en/license", "/en/sign-in", "/en/nothing-here"];
+const PAGES = ["/en", "/en/portfolio", PROJECT, "/en/privacy", "/en/license", "/en/account", "/en/nothing-here"];
 const SAMPLE = "announcement-sample-2026-12-31";
 
 /** Reads the page in right-to-left text, as a right-to-left language would. */
@@ -206,7 +206,8 @@ test("the announcement hides and shows with the header, and closing it (by mouse
 test("the cookie panel and the privacy policy tell about the announcements closed", async ({ page }) => {
   await page.goto("/en/privacy");
   await expect(page.locator("main")).toContainText("the announcements you closed");
-  await page.getByRole("contentinfo").getByRole("button", { name: "Cookie Settings" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Settings", exact: true }).click();
+  await page.getByRole("button", { name: "Cookie Settings" }).click();
   await expect(page.getByText("announcement-closed")).toBeVisible();
 });
 

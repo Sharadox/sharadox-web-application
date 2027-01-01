@@ -18,16 +18,24 @@ This application is thin: routes (`src/app`), global styles (`src/style/global`)
 ## The layout
 
 The one layout (owner's design, 2026-12-30): `src/app/[locale]/layout.tsx` draws sharadox-web-library's `SiteLayout`
-(the header with the global navigation, Settings, communications and Sign In; the page, beside its area's local
+(the header with the global navigation, Settings, communications and Account; the page, beside its area's local
 navigation; the footer), kept while the pages change. Each page puts its content in an `ApplicationBody`, with
 `SiteOutline` (On This Page) where it has sections: the home page (its sections), the privacy policy, the license and
-each project's page. The Portfolio (`/<locale>/portfolio` and its projects) and the legal pages (privacy, license)
-have a local navigation; the sign-in page and the 404 have neither.
+each project's page. The Portfolio (`/<locale>/portfolio` and its projects), the legal pages (privacy, license) and the
+design system (`/<locale>/design`) have a local navigation; the Account page and the 404 have neither. The footer holds
+only what the header doesn't: the logotype, the legally required details and the years.
+
+## The design system
+
+`/<locale>/design` shows the whole design system the site runs on, live: an overview, the colors, the fonts (Geist
+Sans, Mono, Serif and Pixel, the last two loaded only under `/design`, by `src/app/[locale]/design/layout.tsx`), the
+icons, the brand, and a page for every piece (`/<locale>/design/component/<piece>`: it working, its code, its import,
+what it is built from and where it is used, each linked), all drawn by sharadox-web-library's design components.
 
 ## The account
 
 **Not on sharadox.com for now** (owner's decision, 2026-12-29): the header's Account button leads, signed out, to the
-site's own `/<locale>/sign-in`, which says the Sharadox Account is coming; nothing links to account.sharadox.com or
+site's own `/<locale>/account`, which says the Sharadox Account is coming; nothing links to account.sharadox.com or
 another subdomain, and the communications are the site's own, kept in the visitor's browser.
 
 ## Commands
