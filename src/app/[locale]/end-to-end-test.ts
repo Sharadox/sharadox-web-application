@@ -22,7 +22,8 @@ describeSearchEngine({
     { path: "/en/privacy", language: "en", heading: "Privacy Policy" },
     { path: "/pt/privacy", language: "pt", heading: "Política de Privacidade" },
     { path: "/en/portfolio", language: "en", heading: "Work that speaks for itself." },
-    { path: "/pt/sign-in", language: "pt", heading: "Iniciar Sessão" },
+    { path: "/pt/account", language: "pt", heading: "Conta" },
+    { path: "/en/design", language: "en", heading: "Design" },
   ],
   routes: [
     "/llms.txt",
@@ -50,6 +51,13 @@ describeShareCards({
 describeInstallability("/en");
 
 /** Opens the header's Settings, where the color, the corners, the language and the cookie settings live. */
+/** Opens the header's Legal dropdown (on a phone, in its menu), in Portuguese. */
+async function openLegal(page: Page) {
+  const menu = page.getByRole("button", { name: "Abrir o Menu" });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole("banner").getByRole("button", { name: "Legal", exact: true }).click();
+}
+
 async function openSettings(page: Page) {
   // Scrolled down, the header hides: a little scroll up shows it again, as a visitor would.
   const header = page.getByRole("banner");
@@ -139,6 +147,8 @@ test("switching language happens in place: no reload, no replayed entrance", asy
 });
 
 test("switching language keeps the reader on the same section", async ({ page }) => {
+  // The header staying (Hide Header on Scroll off, as at first): showing it again would scroll the page.
+  await page.addInitScript(() => localStorage.setItem("header-hide-on-scroll", "false"));
   await page.goto("/en");
   await page.locator("#process h2").scrollIntoViewIfNeeded();
   await page
@@ -179,9 +189,10 @@ test("missing pages answer 404 with the site's own page, in their language", asy
   }
 });
 
-test("the footer leads to the privacy policy", async ({ page }) => {
+test("the header's Legal dropdown leads to the privacy policy", async ({ page }) => {
   await page.goto("/pt");
-  await page.getByRole("contentinfo").getByRole("link", { name: "Política de Privacidade" }).click();
+  await openLegal(page);
+  await page.getByRole("link", { name: "Política de Privacidade" }).first().click();
   await expect(page).toHaveURL(/\/pt\/privacy$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Política de Privacidade");
 });
@@ -198,10 +209,8 @@ test("the cookie panel only tells, once, and Cookie Settings shows the details, 
   await expect(panel).toBeHidden();
   await page.reload();
   await expect(panel).toBeHidden();
-  await page.getByRole("contentinfo").getByRole("button", { name: "Cookie Settings" }).click();
-  await expect(panel.getByText(/Your language/)).toBeVisible();
-  await page.keyboard.press("Escape");
-  // The header's Settings open it too.
+  // The header's Settings open it (the one way: the footer has no second button for it).
+  await expect(page.getByRole("contentinfo").getByRole("button", { name: "Cookie Settings" })).toHaveCount(0);
   await (await openSettings(page)).getByRole("button", { name: "Cookie Settings" }).click();
   await expect(panel.getByText(/Your language/)).toBeVisible();
   await expect(panel.getByText(/communications you read or deleted/)).toBeVisible();
@@ -213,11 +222,10 @@ describeSocialImages({ locales: LOCALES.locales, images: SOCIAL_IMAGES });
 test("links that leave the site open in a new tab", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/en");
-  const footer = page.getByRole("contentinfo");
-  for (const name of ["Review us on Google", "contact@sharadox.com", "Livro de Reclamações (Complaints Book)"])
-    await expect(footer.getByRole("link", { name }).first()).toHaveAttribute("target", "_blank");
-  for (const link of await footer.getByRole("navigation", { name: "Sharadox elsewhere" }).getByRole("link").all())
-    await expect(link).toHaveAttribute("target", "_blank");
+  // Every link of the page leading off the site.
+  const links = await page.locator("a[href^='http']").all();
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) await expect(link).toHaveAttribute("target", "_blank");
 });
 
 describeConsumerNotices("/pt");

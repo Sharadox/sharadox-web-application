@@ -16,6 +16,8 @@ Its third round: the 24px logotype following the corner style with no flash, and
 
 Its second round: the 32px logo, the header's sections 16 apart, dropdowns centered under their buttons, icon tips, Settings' icon choices and Hide Header on Scroll, Skip to Main Content, the brand-colored focus ring, side columns that snap open, folded or hidden as they are dragged and come back from the page's edge, and on phones fixed buttons below the header for both columns.
 
+Its seventh round: the header's Account button (its tip "Account") leads to /<locale>/account, which replaces /<locale>/sign-in (gone, with no redirect); the footer holds only the logotype, the legally required details and the years; a first visit is Black and Rounded with Hide Header on Scroll off; the design system at /<locale>/design (Design in the global navigation), with Geist Serif and Geist Pixel loaded there (geist 1.10); every dropdown 16 from its button, padded 8, its items 8 apart; communications as full-width buttons; the phone's menu and side columns over the whole screen on the header's own surface (sharadox-web-library 0.69, sharadox-design-web-library 0.4.1).
+
 ## 0.2.6
 
 The account is hidden for now (owner's decision, 2026-12-29): no Sign In, bell, Avatar or Account link on any page; ACCOUNT_SHOWN in src/content/site-account brings it back.
