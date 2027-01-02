@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - uses: Sharadox/git-hub-action-library/branch-flow@6382bdfe8ee7145d7b645f8dbbdbc240358fdc3a
+      - uses: Sharadox/git-hub-action-library/branch-flow@8981406bbb669db40f39a3c138ee9ff9095bc3e9
   check:
     name: Checks
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: Sharadox/git-hub-action-library/verify@6382bdfe8ee7145d7b645f8dbbdbc240358fdc3a
+      - uses: Sharadox/git-hub-action-library/verify@8981406bbb669db40f39a3c138ee9ff9095bc3e9
         with:
           tasks: format:check lint type-check test:unit test:benchmark
           npm-install-token: ${{ secrets.NPM_INSTALL_TOKEN }}
@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 30
     strategy: { fail-fast: false, matrix: { shard: [1, 2, 3, 4] } }
     steps:
-      - uses: Sharadox/git-hub-action-library/verify@6382bdfe8ee7145d7b645f8dbbdbc240358fdc3a
+      - uses: Sharadox/git-hub-action-library/verify@8981406bbb669db40f39a3c138ee9ff9095bc3e9
         with:
           tasks: test:end-to-end
           browser: "true"
@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: Sharadox/git-hub-action-library/build@6382bdfe8ee7145d7b645f8dbbdbc240358fdc3a
+      - uses: Sharadox/git-hub-action-library/build@8981406bbb669db40f39a3c138ee9ff9095bc3e9
         with:
           base-domain: ${{ vars.BASE_DOMAIN }}
           vercel-project-id: ${{ vars.VERCEL_PROJECT_ID }}
@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: Sharadox/git-hub-action-library/deploy@6382bdfe8ee7145d7b645f8dbbdbc240358fdc3a
+      - uses: Sharadox/git-hub-action-library/deploy@8981406bbb669db40f39a3c138ee9ff9095bc3e9
         with:
           base-domain: ${{ vars.BASE_DOMAIN }}
           vercel-project-id: ${{ vars.VERCEL_PROJECT_ID }}
@@ -103,6 +103,6 @@ jobs:
     timeout-minutes: 5
     permissions: { actions: write }
     steps:
-      - uses: Sharadox/git-hub-action-library/build-delete@6382bdfe8ee7145d7b645f8dbbdbc240358fdc3a
+      - uses: Sharadox/git-hub-action-library/build-delete@8981406bbb669db40f39a3c138ee9ff9095bc3e9
         with:
           git-hub-token: ${{ github.token }}
