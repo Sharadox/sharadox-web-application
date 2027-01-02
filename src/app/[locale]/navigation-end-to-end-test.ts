@@ -231,48 +231,29 @@ test("between a tablet and a computer, the local navigation starts open and On T
   await expect(page.locator("aside[data-side='end']")).toHaveAttribute("data-state", "open");
 });
 
-test("on a phone each side column opens from its button fixed below the header (top start and end), not draggable", async ({
+test("on a phone the local navigation opens from a floating button the visitor drags elsewhere, remembered", async ({
   page,
 }) => {
   await page.setViewportSize(PHONE);
   await page.goto("/en/privacy");
-  await page.waitForLoadState("load");
-  const header = (await page.getByRole("banner").boundingBox())!;
-  const local = page.getByRole("button", { name: "Open Legal" });
-  const outline = page.getByRole("button", { name: "Open On This Page" });
-  const start = (await local.boundingBox())!;
-  const end = (await outline.boundingBox())!;
-  expect([start.width, start.height, end.width, end.height]).toEqual([32, 32, 32, 32]);
-  expect([start.x, Math.round(start.y)]).toEqual([16, Math.round(header.height + 16)]);
-  expect([end.x + end.width, Math.round(end.y)]).toEqual([PHONE.width - 16, Math.round(header.height + 16)]);
-  await expect(local).toHaveAttribute("title", "Open Legal");
-  // A drag moves nothing.
-  await page.mouse.move(start.x + 16, start.y + 16);
-  await page.mouse.down();
-  await page.mouse.move(start.x + 216, start.y + 284, { steps: 8 });
-  await page.mouse.up();
-  expect((await local.boundingBox())!.x).toBe(16);
-  await local.click();
+  const button = page.getByRole("button", { name: "Open Legal" });
+  const before = (await button.boundingBox())!;
+  expect([before.width, before.height]).toEqual([32, 32]);
+  expect(before.x).toBe(16);
+  await button.click();
   const drawer = page.getByRole("dialog", { name: "Legal" });
   await drawer.getByRole("link", { name: "License" }).click();
   await expect(page).toHaveURL(/\/en\/license$/);
   await expect(drawer).toBeHidden();
-  await page.getByRole("button", { name: "Open On This Page" }).click();
-  await expect(page.getByRole("dialog", { name: "On This Page" })).toBeVisible();
-});
-
-test("on a phone the side columns' buttons move up with the header as it hides", async ({ page }) => {
-  await page.setViewportSize(PHONE);
-  await page.goto("/en/privacy");
-  await page.waitForLoadState("load");
-  const local = page.getByRole("button", { name: "Open Legal" });
-  await page.mouse.move(200, 500);
-  for (let step = 0; step < 8; step++) {
-    await page.mouse.wheel(0, 150);
-    await page.waitForTimeout(80);
-  }
-  await expect(page.getByRole("banner")).toHaveAttribute("data-hidden", "");
-  await expect.poll(async () => Math.round((await local.boundingBox())!.y)).toBe(16);
+  await page.mouse.move(before.x + 16, before.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(before.x + 216, before.y - 284, { steps: 8 });
+  await page.mouse.up();
+  await expect(drawer).toBeHidden();
+  await page.reload();
+  const after = (await page.getByRole("button", { name: "Open Legal" }).boundingBox())!;
+  expect(Math.round(after.x)).toBe(216);
+  expect(Math.round(after.y)).toBe(Math.round(before.y - 300));
 });
 
 test("on a phone On This Page starts closed and opens by dragging in from the screen's end edge", async ({ page }) => {
@@ -313,160 +294,12 @@ test("in right-to-left text the layout mirrors: the local navigation at the righ
   await expect.poll(async () => Math.round((await box(page, "aside[data-side='start']")).width)).toBe(width + 40);
 });
 
-test("on a phone in right-to-left text, the local navigation's button is at the top right, On This Page's at the left", async ({
-  page,
-}) => {
+test("on a phone in right-to-left text, the floating button starts at the bottom right", async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto("/en/privacy");
   await readRightToLeft(page);
-  const local = (await page.getByRole("button", { name: "Open Legal" }).boundingBox())!;
-  expect(local.x + local.width).toBe(PHONE.width - 16);
-  const outline = (await page.getByRole("button", { name: "Open On This Page" }).boundingBox())!;
-  expect(outline.x).toBe(16);
-});
-
-test("on a phone the local navigation opens by dragging in from the screen's start edge too", async ({ page }) => {
-  await page.setViewportSize(PHONE);
-  await page.goto("/en/privacy");
-  await page.waitForLoadState("load");
-  await page.mouse.move(2, 500);
-  await page.mouse.down();
-  await page.mouse.move(120, 500, { steps: 6 });
-  await page.mouse.up();
-  await expect(page.getByRole("dialog", { name: "Legal" })).toBeVisible();
-});
-
-test("the first Tab shows Skip to Main Content at the top start, 16 from the edges, 32 high, filled in the brand color", async ({
-  page,
-}) => {
-  await page.setViewportSize(COMPUTER);
-  await page.goto("/en/privacy");
-  await page.waitForLoadState("load");
-  await page.keyboard.press("Tab");
-  const skip = page.getByRole("link", { name: "Skip to Main Content" });
-  await expect(skip).toBeFocused();
-  const place = (await skip.boundingBox())!;
-  expect([place.x, place.y, place.height]).toEqual([16, 16, 32]);
-  await expect(skip).toHaveAttribute("data-variant", "filled");
-  await expect(skip).toHaveAttribute("data-color", "brand");
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#content$/);
-});
-
-test("the keyboard's focus ring is in the brand color, on every color style", async ({ page }) => {
-  await page.setViewportSize(COMPUTER);
-  await page.goto("/en/privacy");
-  await page.waitForLoadState("load");
-  for (const color of ["white", "black"]) {
-    await page.evaluate((style) => document.documentElement.setAttribute("data-style-color", style), color);
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Home", exact: true }).focus();
-    await page.keyboard.press("Tab");
-    const ring = await page.evaluate(() => {
-      const probe = document.createElement("span");
-      probe.style.color = "var(--brand-color)";
-      document.body.append(probe);
-      const brand = getComputedStyle(probe).color;
-      probe.remove();
-      const focused = getComputedStyle(document.activeElement!);
-      return { outline: focused.outlineColor, style: focused.outlineStyle, brand };
-    });
-    expect(ring.style, color).toBe("solid");
-    expect(ring.outline, color).toBe(ring.brand);
-  }
-});
-
-test("the header's sections sit 16 apart, its dropdowns centered under their buttons, their box on its line", async ({
-  page,
-}) => {
-  await page.setViewportSize(COMPUTER);
-  await page.goto("/en/privacy");
-  const header = page.getByRole("banner");
-  const logo = (await header.getByRole("link", { name: "Sharadox Home" }).boundingBox())!;
-  const home = (await header.getByRole("navigation", { name: "Main" }).boundingBox())!;
-  expect(Math.round(home.x - (logo.x + logo.width))).toBe(16);
-  const bottom = (await header.boundingBox())!;
-  const legal = header.getByRole("button", { name: "Legal" });
-  const trigger = (await legal.boundingBox())!;
-  await legal.click();
-  const panel = (await page.locator("[popover]:popover-open").first().boundingBox())!;
-  expect(Math.abs(panel.x + panel.width / 2 - (trigger.x + trigger.width / 2))).toBeLessThanOrEqual(1);
-  expect(Math.abs(panel.y - (trigger.y + trigger.height + 16))).toBeLessThanOrEqual(1);
-  expect(panel.y).toBeGreaterThanOrEqual(bottom.y + bottom.height - 2);
-  // Its pages' words line up at their start.
-  await expect(page.getByRole("link", { name: "License" }).first()).toHaveAttribute("data-justify", "start");
-  // At the screen's end, Settings' panel stays 16 from the edge.
-  await page.keyboard.press("Escape");
-  await header.getByRole("button", { name: "Settings", exact: true }).click();
-  const settings = (await page.getByRole("dialog", { name: "Settings" }).boundingBox())!;
-  expect(Math.round(settings.x + settings.width)).toBe(COMPUTER.width - 16);
-});
-
-test("the header's icon buttons and cut words show their names in the browser's own tip", async ({ page }) => {
-  await page.setViewportSize(COMPUTER);
-  await page.goto("/en/privacy");
-  const header = page.getByRole("banner");
-  await expect(header.getByRole("button", { name: "Settings", exact: true })).toHaveAttribute("title", "Settings");
-  await expect(header.getByRole("link", { name: "Sign In" })).toHaveAttribute("title", "Sign In");
-  const outline = page.getByRole("navigation", { name: "On This Page" });
-  const cut = outline.getByText(/^Transfers Outside/);
-  await expect(cut).toHaveAttribute("title", /^Transfers Outside the European/);
-  // Words that fit have none.
-  await expect(outline.getByText("Your Rights")).not.toHaveAttribute("title", /.*/);
-});
-
-test("Settings: color and corners as icon choices, and Hide Header on Scroll, on at first, turning the hiding off", async ({
-  page,
-}) => {
-  await page.setViewportSize(COMPUTER);
-  await page.goto("/en/privacy");
-  await page.waitForLoadState("load");
-  const header = page.getByRole("banner");
-  await header.getByRole("button", { name: "Settings", exact: true }).click();
-  const colors = page.getByRole("radiogroup", { name: "Color" });
-  expect((await colors.boundingBox())!.height).toBe(32);
-  await expect(colors.getByRole("radio", { name: "Black" })).toHaveAttribute("title", "Black");
-  const toggle = page.getByRole("switch", { name: "Hide Header on Scroll" });
-  await expect(toggle).toHaveAttribute("aria-checked", "true");
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-checked", "false");
-  await page.keyboard.press("Escape");
-  for (const y of [200, 400, 600, 800]) await page.evaluate((top) => scrollTo(0, top), y);
-  await page.waitForTimeout(400);
-  await expect(header).not.toHaveAttribute("data-hidden", "");
-  await page.reload();
-  for (const y of [200, 400, 600, 800]) await page.evaluate((top) => scrollTo(0, top), y);
-  await page.waitForTimeout(400);
-  await expect(header).not.toHaveAttribute("data-hidden", "");
-});
-
-test("a side column's border snaps it folded or hidden; hidden, a drag from the page's edge folds it, then opens it", async ({
-  page,
-}) => {
-  await page.setViewportSize(COMPUTER);
-  await page.goto("/en/privacy");
-  const local = page.locator("aside[data-side='start']");
-  const grip = (await page.getByRole("separator", { name: "Resize" }).first().boundingBox())!;
-  const x = grip.x + grip.width / 2;
-  await page.mouse.move(x, 400);
-  await page.mouse.down();
-  await page.mouse.move(70, 400, { steps: 6 });
-  await expect(local).toHaveAttribute("data-state", "folded");
-  await page.mouse.move(6, 400, { steps: 4 });
-  await expect(local).toHaveAttribute("data-state", "hidden");
-  await page.mouse.up();
-  await expect(local).toHaveAttribute("data-state", "hidden");
-  // The button bringing it back, below the header at the top start.
-  const reopen = (await page.getByRole("button", { name: "Open Legal" }).boundingBox())!;
-  const header = (await page.getByRole("banner").boundingBox())!;
-  expect([reopen.x, Math.round(reopen.y)]).toEqual([16, Math.round(header.height + 16)]);
-  await page.mouse.move(6, 500);
-  await page.mouse.down();
-  await page.mouse.move(70, 500, { steps: 6 });
-  await expect(local).toHaveAttribute("data-state", "folded");
-  await page.mouse.move(300, 500, { steps: 6 });
-  await page.mouse.up();
-  await expect(local).toHaveAttribute("data-state", "open");
-  await expect.poll(async () => Math.round((await local.boundingBox())!.width)).toBeGreaterThan(280);
+  const button = (await page.getByRole("button", { name: "Open Legal" }).boundingBox())!;
+  expect(button.x + button.width).toBe(PHONE.width - 16);
 });
 
 describeLogoBackToTop({ path: "/en" });

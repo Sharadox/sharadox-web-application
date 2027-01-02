@@ -6,8 +6,6 @@ What changed in each version of `@sharadox/sharadox-web-application`, newest fir
 
 The one layout (owner's design, 2026-12-30) on every page: the header (global navigation, Settings, communications, Sign In to the new coming-soon page /<locale>/sign-in), the Portfolio's and the legal pages' local navigation, On This Page, and the full-width footer; a page of its own for the Portfolio (/<locale>/portfolio); the content as wide as the screen leaves it. The hidden account switch (src/content/site-account) is gone: nothing links to the account site.
 
-Its second round: the 32px logo, the header's sections 16 apart, dropdowns centered under their buttons, icon tips, Settings' icon choices and Hide Header on Scroll, Skip to Main Content, the brand-colored focus ring, side columns that snap open, folded or hidden as they are dragged and come back from the page's edge, and on phones fixed buttons below the header for both columns.
-
 ## 0.2.6
 
 The account is hidden for now (owner's decision, 2026-12-29): no Sign In, bell, Avatar or Account link on any page; ACCOUNT_SHOWN in src/content/site-account brings it back.
