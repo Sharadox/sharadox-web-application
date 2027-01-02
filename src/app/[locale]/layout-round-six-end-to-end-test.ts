@@ -1,6 +1,6 @@
 import type { Browser, Locator, Page } from "@playwright/test";
 import { ICON_PATHS } from "@sharadox/icon-web-library/icon-path";
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { expect, settledNavigation, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 const PHONE = { width: 390, height: 844 };
 const SMALLEST = { width: 320, height: 640 };
@@ -39,7 +39,7 @@ async function pageWith(browser: Browser, corner: string, announcement = false) 
     },
     { chosen: corner, closed: announcement ? undefined : ["announcement-sample-2026-12-31"] },
   );
-  return { context, page: await context.newPage() };
+  return { context, page: settledNavigation(await context.newPage()) };
 }
 
 /** Whether a button shows an icon: its drawing (the one shown, for an icon following the reading direction) is it. */
@@ -65,47 +65,50 @@ test("the outer side lines show only while the page doesn't touch the screen's e
         if (direction === "rtl") await readRightToLeft(page);
         const at = `${path} at ${viewport.width} ${direction}`;
         await expect(page.getByRole("contentinfo"), at).toBeAttached();
-        const lines = await page.evaluate(() => {
-          const room = document.querySelector("header")!.nextElementSibling!;
-          const body = room.firstElementChild!;
-          const outer = getComputedStyle(body, "::after");
-          const box = body.getBoundingClientRect();
-          const sides = (element: Element) => {
-            const style = getComputedStyle(element);
-            return [style.borderLeftWidth, style.borderRightWidth];
-          };
-          return {
-            direction: getComputedStyle(body).direction,
-            room: room.clientWidth,
-            // Measured against the room's own box, so a page still settling its scrollbar doesn't count as a gap.
-            touching:
-              box.left <= room.getBoundingClientRect().left + 0.5 &&
-              box.right >= room.getBoundingClientRect().left + room.clientWidth - 0.5,
-            box: [box.left, box.right],
-            outer: [outer.borderLeftWidth, outer.borderRightWidth],
-            content: [...document.querySelectorAll("[data-content]")].map(sides),
-            columns: [...document.querySelectorAll("aside")]
-              .filter((aside) => aside.getBoundingClientRect().width > 0)
-              .map((aside) => ({
-                side: aside.getAttribute("data-side"),
-                direction: getComputedStyle(aside).direction,
-                lines: sides(aside),
-              })),
-          };
-        });
-        const shown = lines.room > 1280;
-        // (Turned right to left after loading, the browser moves the scrollbar without laying the page out again.)
-        if (lines.direction === "ltr") expect(lines.touching, `${at}: ${JSON.stringify(lines)}`).toBe(!shown);
-        expect(lines.outer, at).toEqual(shown ? ["1px", "1px"] : ["0px", "0px"]);
-        for (const content of lines.content) expect(content, at).toEqual(["0px", "0px"]);
-        for (const column of lines.columns) {
-          // A start column's content side is its right in left-to-right text.
-          // (Read from the column itself as it is measured: the page's own script may still set its direction back as it starts.)
-          const right = (column.side === "start") === (column.direction === "ltr");
-          expect(column.lines, `${at} ${column.side}: ${JSON.stringify(lines)}`).toEqual(
-            right ? ["0px", "1px"] : ["1px", "0px"],
-          );
-        }
+        // Measured again until it holds: the page may still be settling its scrollbar or direction as it is read.
+        await expect(async () => {
+          const lines = await page.evaluate(() => {
+            const room = document.querySelector("header")!.nextElementSibling!;
+            const body = room.firstElementChild!;
+            const outer = getComputedStyle(body, "::after");
+            const box = body.getBoundingClientRect();
+            const sides = (element: Element) => {
+              const style = getComputedStyle(element);
+              return [style.borderLeftWidth, style.borderRightWidth];
+            };
+            return {
+              direction: getComputedStyle(body).direction,
+              room: room.clientWidth,
+              // Measured against the room's own box, so a page still settling its scrollbar doesn't count as a gap.
+              touching:
+                box.left <= room.getBoundingClientRect().left + 0.5 &&
+                box.right >= room.getBoundingClientRect().left + room.clientWidth - 0.5,
+              box: [box.left, box.right],
+              outer: [outer.borderLeftWidth, outer.borderRightWidth],
+              content: [...document.querySelectorAll("[data-content]")].map(sides),
+              columns: [...document.querySelectorAll("aside")]
+                .filter((aside) => aside.getBoundingClientRect().width > 0)
+                .map((aside) => ({
+                  side: aside.getAttribute("data-side"),
+                  direction: getComputedStyle(aside).direction,
+                  lines: sides(aside),
+                })),
+            };
+          });
+          const shown = lines.room > 1280;
+          // (Turned right to left after loading, the browser moves the scrollbar without laying the page out again.)
+          if (lines.direction === "ltr") expect(lines.touching, `${at}: ${JSON.stringify(lines)}`).toBe(!shown);
+          expect(lines.outer, at).toEqual(shown ? ["1px", "1px"] : ["0px", "0px"]);
+          for (const content of lines.content) expect(content, at).toEqual(["0px", "0px"]);
+          for (const column of lines.columns) {
+            // A start column's content side is its right in left-to-right text.
+            // (Read from the column itself as it is measured: the page's own script may still set its direction back as it starts.)
+            const right = (column.side === "start") === (column.direction === "ltr");
+            expect(column.lines, `${at} ${column.side}: ${JSON.stringify(lines)}`).toEqual(
+              right ? ["0px", "1px"] : ["1px", "0px"],
+            );
+          }
+        }).toPass({ timeout: 10_000 });
       }
     }
   }

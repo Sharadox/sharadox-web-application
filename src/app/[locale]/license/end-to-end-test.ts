@@ -1,4 +1,4 @@
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { expect, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 test("the license page shows the Portuguese original and the English translation", async ({ page, request }) => {
   await page.goto("/pt");
