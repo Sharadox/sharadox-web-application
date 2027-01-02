@@ -1,7 +1,5 @@
 import type { Browser, Page } from "@playwright/test";
-import { PAGE_SETTLE } from "@sharadox/sharadox-web-application/app/_page-settle-option";
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
-import { settledNavigation } from "@sharadox/test-web-library/page-settle";
+import { expect, settledNavigation, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 const PHONE = { width: 390, height: 844 };
 const SMALLEST = { width: 320, height: 640 };
@@ -39,7 +37,7 @@ async function pageAt(browser: Browser, deviceScaleFactor: number, corner?: stri
     );
     if (chosen) localStorage.setItem("style-corner", JSON.stringify(chosen));
   }, corner);
-  return { context, page: settledNavigation(await context.newPage(), PAGE_SETTLE) };
+  return { context, page: settledNavigation(await context.newPage()) };
 }
 
 /** The open floating box's place and size in device pixels, and its line's width on each side. */

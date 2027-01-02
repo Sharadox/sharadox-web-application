@@ -1,10 +1,6 @@
 import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 import { prepareVisualSnapshot } from "@sharadox/test-web-library/visual-snapshot";
 
-// prepareVisualSnapshot pauses the page's clock before it opens the page and settles it itself: waiting for frames
-// and animations after the goto (pageSettle) would wait on a clock that never moves.
-test.use({ pageSettle: false });
-
 // The one layout (owner's design, 2026-12-30): the default styles (Black; rounded corners) in both languages, White once
 // (as a visitor who picked it), the Portfolio with its local navigation, the license page, the Account page, the design
 // system's overview and the 404.

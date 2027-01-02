@@ -1,8 +1,6 @@
 import type { Browser, Locator, Page } from "@playwright/test";
 import { ICON_PATHS } from "@sharadox/icon-web-library/icon-path";
-import { PAGE_SETTLE } from "@sharadox/sharadox-web-application/app/_page-settle-option";
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
-import { settledNavigation } from "@sharadox/test-web-library/page-settle";
+import { expect, settledNavigation, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 const PHONE = { width: 390, height: 844 };
 const SMALLEST = { width: 320, height: 640 };
@@ -41,7 +39,7 @@ async function pageWith(browser: Browser, corner: string, announcement = false) 
     },
     { chosen: corner, closed: announcement ? undefined : ["announcement-sample-2026-12-31"] },
   );
-  return { context, page: settledNavigation(await context.newPage(), PAGE_SETTLE) };
+  return { context, page: settledNavigation(await context.newPage()) };
 }
 
 /** Whether a button shows an icon: its drawing (the one shown, for an icon following the reading direction) is it. */

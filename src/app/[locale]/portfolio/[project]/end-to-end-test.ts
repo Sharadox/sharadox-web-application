@@ -1,4 +1,4 @@
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { expect, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 test("the portfolio shows Luis Pires Decor with its services and launch day, and leads to its own page", async ({
   page,

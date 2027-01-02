@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { expect, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 const PHONE = { width: 390, height: 844 };
 const SMALLEST = { width: 320, height: 640 };
