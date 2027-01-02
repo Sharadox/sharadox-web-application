@@ -1,5 +1,5 @@
 import type { Browser, Page } from "@playwright/test";
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { expect, settledNavigation, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 const PHONE = { width: 390, height: 844 };
 const SMALLEST = { width: 320, height: 640 };
@@ -37,7 +37,7 @@ async function pageAt(browser: Browser, deviceScaleFactor: number, corner?: stri
     );
     if (chosen) localStorage.setItem("style-corner", JSON.stringify(chosen));
   }, corner);
-  return { context, page: await context.newPage() };
+  return { context, page: settledNavigation(await context.newPage()) };
 }
 
 /** The open floating box's place and size in device pixels, and its line's width on each side. */
@@ -183,34 +183,37 @@ test("the column lines meet the header's and the footer's lines on every page, a
         if (direction === "rtl") await readRightToLeft(page);
         const at = `${path} at ${viewport.width} ${direction}`;
         await expect(page.getByRole("contentinfo"), at).toBeAttached();
-        const lines = await page.evaluate(() => {
-          const header = document.querySelector("header")!.getBoundingClientRect();
-          const footer = document.querySelector("footer")!.getBoundingClientRect();
-          const body = document.querySelector("main")!.closest("[data-content]")!.parentElement!;
-          const outer = body.parentElement!.closest("[data-content]")?.parentElement ?? body;
-          // Its outer lines, drawn over its edges (taking no room).
-          const style = getComputedStyle(outer, "::after");
-          const box = outer.getBoundingClientRect();
-          const columns = [...outer.querySelectorAll("aside")]
-            .filter((aside) => aside.getBoundingClientRect().width > 0)
-            .map((aside) => aside.getBoundingClientRect());
-          return {
-            gapAbove: box.top + scrollY - (header.bottom + scrollY),
-            gapBelow: footer.top + scrollY - (box.bottom + scrollY),
-            outerLines: [style.borderLeftWidth, style.borderRightWidth, style.borderLeftStyle],
-            touching:
-              box.left <= 0.5 && box.right >= document.querySelector("header")!.nextElementSibling!.clientWidth - 0.5,
-            columns: columns.map((column) => [column.top - box.top, column.bottom - box.bottom]),
-          };
-        });
-        expect(lines.gapAbove, at).toBeCloseTo(0, 1);
-        expect(lines.gapBelow, at).toBeCloseTo(0, 1);
-        // Its outer lines only while it doesn't touch the screen's edges (round six).
-        expect(lines.outerLines, at).toEqual(lines.touching ? ["0px", "0px", "solid"] : ["1px", "1px", "solid"]);
-        for (const [top, bottom] of lines.columns) {
-          expect(top, at).toBeCloseTo(0, 1);
-          expect(bottom, at).toBeCloseTo(0, 1);
-        }
+        // Measured again until it holds: the page may still be settling its scrollbar or direction as it is read.
+        await expect(async () => {
+          const lines = await page.evaluate(() => {
+            const header = document.querySelector("header")!.getBoundingClientRect();
+            const footer = document.querySelector("footer")!.getBoundingClientRect();
+            const body = document.querySelector("main")!.closest("[data-content]")!.parentElement!;
+            const outer = body.parentElement!.closest("[data-content]")?.parentElement ?? body;
+            // Its outer lines, drawn over its edges (taking no room).
+            const style = getComputedStyle(outer, "::after");
+            const box = outer.getBoundingClientRect();
+            const columns = [...outer.querySelectorAll("aside")]
+              .filter((aside) => aside.getBoundingClientRect().width > 0)
+              .map((aside) => aside.getBoundingClientRect());
+            return {
+              gapAbove: box.top + scrollY - (header.bottom + scrollY),
+              gapBelow: footer.top + scrollY - (box.bottom + scrollY),
+              outerLines: [style.borderLeftWidth, style.borderRightWidth, style.borderLeftStyle],
+              touching:
+                box.left <= 0.5 && box.right >= document.querySelector("header")!.nextElementSibling!.clientWidth - 0.5,
+              columns: columns.map((column) => [column.top - box.top, column.bottom - box.bottom]),
+            };
+          });
+          expect(lines.gapAbove, at).toBeCloseTo(0, 1);
+          expect(lines.gapBelow, at).toBeCloseTo(0, 1);
+          // Its outer lines only while it doesn't touch the screen's edges (round six).
+          expect(lines.outerLines, at).toEqual(lines.touching ? ["0px", "0px", "solid"] : ["1px", "1px", "solid"]);
+          for (const [top, bottom] of lines.columns) {
+            expect(top, at).toBeCloseTo(0, 1);
+            expect(bottom, at).toBeCloseTo(0, 1);
+          }
+        }).toPass({ timeout: 10_000 });
       }
     }
   }

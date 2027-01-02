@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { expect, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 // What Lighthouse's accessibility audit checks (axe), on the site's own pages, in both styles. Two names are left out
 // for now: landmark-unique (the legal pages' local navigation and the footer's legal links share the name "Legal"; Lighthouse
