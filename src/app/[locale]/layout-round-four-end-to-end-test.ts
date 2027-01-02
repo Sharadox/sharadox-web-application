@@ -26,15 +26,34 @@ async function readRightToLeft(page: Page) {
   });
 }
 
-/** The pointer of the open dropdown and its button's and panel's boxes. */
+/** An element's box once it has stopped moving: the same on two readings in a row. */
+async function settledBox(locator: Locator) {
+  let last = "";
+  await expect
+    .poll(
+      async () => {
+        const now = JSON.stringify(await locator.boundingBox());
+        const still = now === last && now !== "null";
+        last = now;
+        return still;
+      },
+      { intervals: [50] },
+    )
+    .toBe(true);
+  return (await locator.boundingBox())!;
+}
+
+/** The pointer of the open dropdown, once it has found its place, and its button's and panel's boxes. */
 async function pointerOf(page: Page, button: Locator) {
   const frame = page.locator("[data-floating-frame]:not([data-leaving])");
   await expect(frame).toHaveAttribute("data-top-layer-side", "top");
   const pointer = frame.locator(":scope > [data-floating-pointer]");
-  await page.waitForTimeout(400);
-  const own = (await pointer.boundingBox())!;
+  // The dropdown opened before may still be leaving: only this one.
+  const open = page.locator("[popover]:popover-open > [role=dialog]");
+  await expect(open).toHaveCount(1);
+  const own = await settledBox(pointer);
   const trigger = (await button.boundingBox())!;
-  const panel = (await page.locator("[popover]:popover-open > [role=dialog]").boundingBox())!;
+  const panel = (await open.boundingBox())!;
   return { own, trigger, panel };
 }
 
