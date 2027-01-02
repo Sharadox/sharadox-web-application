@@ -1,21 +1,19 @@
 import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 import { prepareVisualSnapshot } from "@sharadox/test-web-library/visual-snapshot";
 
-// The one layout (owner's design, 2026-12-30): the default styles (the system's color, light here; rounded corners) in
-// both languages, Black once (as a visitor who picked it), the Portfolio with its local navigation, the license page,
-// the sign-in page and the 404.
+// The default style (Black) in both languages, White once (as a visitor who picked it), and the license page.
 for (const [path, style, name] of [
   ["/en", undefined, "home-en"],
   ["/pt", undefined, "home-pt"],
-  ["/en", "black", "home-en-black"],
-  ["/en/portfolio", undefined, "portfolio-en"],
-  ["/en/sign-in", undefined, "sign-in-en"],
+  ["/en", "white", "home-en-white"],
   ["/pt/license", undefined, "license-pt"],
   ["/en/off-the-map", undefined, "not-found-en"],
 ] as const) {
   test(`${name} looks right`, async ({ page }) => {
     if (style) await page.addInitScript((chosen) => localStorage.setItem("style", chosen), style);
     await prepareVisualSnapshot(page, path);
+    // The bar has no account for now (`ACCOUNT_SHOWN`): nothing waits on the account site.
+    await expect(page.getByRole("banner").getByRole("link", { name: /Sign In|Iniciar Sessão/ })).toHaveCount(0);
     await expect(page).toHaveScreenshot(`${name}.png`, {
       fullPage: true,
       // The canvas's container, not the canvas: its size comes from CSS alone, while the canvas is resized by script

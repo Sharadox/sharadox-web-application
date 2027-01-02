@@ -11,8 +11,10 @@ import { PORTFOLIO } from "@sharadox/sharadox-web-library/content/portfolio";
 import { sitePage } from "@sharadox/sharadox-web-library/content/page";
 import { separated } from "@sharadox/web-library/text/separated";
 import { translate } from "@sharadox/internationalization-web-library/translate";
-import { ApplicationBody } from "@sharadox/sharadox-design-web-library/application-body";
-import { SiteOutline } from "@sharadox/sharadox-web-library/component/site-outline";
+import { siteAccount } from "@sharadox/sharadox-web-application/content/site-account";
+import { branchAddress } from "@sharadox/metadata-web-library/branch-address";
+import { SITE } from "@sharadox/sharadox-web-library/content/site";
+import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
 import { siteMetadata } from "@sharadox/sharadox-web-library/utility/site-metadata";
 
 /** Luis Pires Decor's type, for its components shown here. */
@@ -29,6 +31,9 @@ const body = Manrope({
   variable: "--font-manrope",
   display: "swap",
 });
+
+/** This site's top bar (64 px and its hairline): what the client's components stick under it. */
+const BAR_HEIGHT = 65;
 
 /**
  * Each project's chapters: one part of its website we're proud of per chapter key, the component itself, running
@@ -59,18 +64,24 @@ export default async function ProjectRoute({ params }: PageProps<"/[locale]/port
   const { locale, project: key } = (await params) as { locale: Locale; project: string };
   const project = projectOf(key);
   if (!project) notFound();
+  const path = `${PORTFOLIO.path}/${project.key}`;
   // Each live part sits in the client's own look, its photos loading from the client's site.
   const live = Object.fromEntries(
     Object.entries(SHOWCASES[project.key](locale)).map(([chapter, content]) => [
       chapter,
-      <Showcase key={chapter} origin={project.url} fontClassName={`${display.variable} ${body.variable}`}>
+      <Showcase
+        key={chapter}
+        origin={project.url}
+        fontClassName={`${display.variable} ${body.variable}`}
+        barHeight={BAR_HEIGHT}
+      >
         {content}
       </Showcase>,
     ]),
   );
   return (
-    <ApplicationBody end={<SiteOutline locale={locale} />}>
+    <PageFrame locale={locale} {...siteAccount(locale, branchAddress(SITE.accountUrl))} path={path}>
       <ProjectPage project={project} locale={locale} chapters={live} />
-    </ApplicationBody>
+    </PageFrame>
   );
 }

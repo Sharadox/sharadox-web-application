@@ -5,8 +5,10 @@ import { License } from "@sharadox/sharadox-web-library/component/license";
 import { LICENSE } from "@sharadox/sharadox-web-library/content/license";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 import { sitePage } from "@sharadox/sharadox-web-library/content/page";
-import { ApplicationBody } from "@sharadox/sharadox-design-web-library/application-body";
-import { SiteOutline } from "@sharadox/sharadox-web-library/component/site-outline";
+import { siteAccount } from "@sharadox/sharadox-web-application/content/site-account";
+import { branchAddress } from "@sharadox/metadata-web-library/branch-address";
+import { SITE } from "@sharadox/sharadox-web-library/content/site";
+import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
 import { siteMetadata } from "@sharadox/sharadox-web-library/utility/site-metadata";
 
 /** The binding Portuguese original, or its English translation, in source/license/ (LICENSE.md at the root links them). */
@@ -25,8 +27,8 @@ export default async function LicensePage({ params }: PageProps<"/[locale]/licen
   const locale = (await params).locale as Locale;
   const markdown = await READ[locale]();
   return (
-    <ApplicationBody end={<SiteOutline locale={locale} />}>
+    <PageFrame locale={locale} {...siteAccount(locale, branchAddress(SITE.accountUrl))} path={LICENSE.path}>
       <License locale={locale} markdown={markdown} />
-    </ApplicationBody>
+    </PageFrame>
   );
 }
