@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - uses: Sharadox/git-hub-action-library/branch-flow@4f9327cefb7f9ddaa022550061c8daabca5373ab
+      - uses: Sharadox/git-hub-action-library/branch-flow@d641bd609be7f521e3a8ebe199474506cc0b5eb2
   verify:
     name: Verify
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: Sharadox/git-hub-action-library/verify@4f9327cefb7f9ddaa022550061c8daabca5373ab
+      - uses: Sharadox/git-hub-action-library/verify@d641bd609be7f521e3a8ebe199474506cc0b5eb2
         with:
           tasks: format:check lint type-check test:unit test:benchmark build test:end-to-end
           browser: "true"
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: Sharadox/git-hub-action-library/deploy@4f9327cefb7f9ddaa022550061c8daabca5373ab
+      - uses: Sharadox/git-hub-action-library/deploy@d641bd609be7f521e3a8ebe199474506cc0b5eb2
         with:
           base-domain: ${{ vars.BASE_DOMAIN }}
           vercel-project-id: ${{ vars.VERCEL_PROJECT_ID }}
@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: Sharadox/git-hub-action-library/deploy@4f9327cefb7f9ddaa022550061c8daabca5373ab
+      - uses: Sharadox/git-hub-action-library/deploy@d641bd609be7f521e3a8ebe199474506cc0b5eb2
         with:
           base-domain: ${{ vars.BASE_DOMAIN }}
           vercel-project-id: ${{ vars.VERCEL_PROJECT_ID }}
