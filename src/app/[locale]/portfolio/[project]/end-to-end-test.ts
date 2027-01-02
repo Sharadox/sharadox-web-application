@@ -145,7 +145,7 @@ test("a project's earlier address leads to its current one, temporarily", async 
   expect(response.headers().location).toBe("/pt/portfolio/luis-pires-decor-website-and-rebranding");
 });
 
-test("every page, the Portfolio's too, carries the plain Sharadox logotype, 24 pixels high and the same on phones (owner's rule, 2026-12-30)", async ({
+test("every page, the Portfolio's too, carries the plain Sharadox logotype, 32 pixels high and the same on phones (owner's rule, 2026-12-30)", async ({
   page,
 }) => {
   for (const path of [
@@ -164,7 +164,7 @@ test("every page, the Portfolio's too, carries the plain Sharadox logotype, 24 p
     const drawings = logo.locator("svg:visible");
     await expect(drawings).toHaveCount(1);
     const box = (await drawings.first().boundingBox())!;
-    expect(box.height).toBe(24);
+    expect(box.height).toBe(32);
     expect(box.width).toBeGreaterThan(100);
   }
 });

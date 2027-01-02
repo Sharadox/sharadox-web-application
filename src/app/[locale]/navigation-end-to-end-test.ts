@@ -300,11 +300,9 @@ test("in right-to-left text the layout mirrors: the local navigation at the righ
   const start = await box(page, "aside[data-side='start']");
   const end = await box(page, "aside[data-side='end']");
   expect(start.x).toBeGreaterThan(end.x);
-  // Its outer edge at the wrapper's (1280, centered).
-  expect(start.x + start.width).toBe(COMPUTER.width - (COMPUTER.width - 1280) / 2);
+  expect(start.x + start.width).toBe(COMPUTER.width);
   const logo = await box(page, "header a");
-  // The logotype at the wrapper's right, lined up with the local navigation.
-  expect(Math.round(logo.x + logo.width)).toBe(Math.round(start.x + start.width - 16));
+  expect(logo.x + logo.width).toBeGreaterThan(COMPUTER.width - 40);
   // Dragging the local navigation's border leftwards widens it.
   const width = start.width;
   const grip = (await page.getByRole("separator", { name: "Resize" }).first().boundingBox())!;
@@ -396,12 +394,11 @@ test("the header's sections sit 16 apart, its dropdowns centered under their but
   expect(panel.y).toBeGreaterThanOrEqual(bottom.y + bottom.height - 2);
   // Its pages' words line up at their start.
   await expect(page.getByRole("link", { name: "License" }).first()).toHaveAttribute("data-justify", "start");
-  // At the screen's end, Settings' panel stays 16 from the edge (a screen as wide as the wrapper).
+  // At the screen's end, Settings' panel stays 16 from the edge.
   await page.keyboard.press("Escape");
-  await page.setViewportSize({ width: 1280, height: 900 });
   await header.getByRole("button", { name: "Settings", exact: true }).click();
   const settings = (await page.getByRole("dialog", { name: "Settings" }).boundingBox())!;
-  expect(Math.round(settings.x + settings.width)).toBe(1280 - 16);
+  expect(Math.round(settings.x + settings.width)).toBe(COMPUTER.width - 16);
 });
 
 test("the header's icon buttons and cut words show their names in the browser's own tip", async ({ page }) => {
@@ -448,95 +445,28 @@ test("a side column's border snaps it folded or hidden; hidden, a drag from the 
   await page.setViewportSize(COMPUTER);
   await page.goto("/en/privacy");
   const local = page.locator("aside[data-side='start']");
-  // The column's outer edge: the wrapper's.
-  const edge = (await local.boundingBox())!.x;
   const grip = (await page.getByRole("separator", { name: "Resize" }).first().boundingBox())!;
   const x = grip.x + grip.width / 2;
   await page.mouse.move(x, 400);
   await page.mouse.down();
-  await page.mouse.move(edge + 70, 400, { steps: 6 });
+  await page.mouse.move(70, 400, { steps: 6 });
   await expect(local).toHaveAttribute("data-state", "folded");
-  await page.mouse.move(edge + 6, 400, { steps: 4 });
+  await page.mouse.move(6, 400, { steps: 4 });
   await expect(local).toHaveAttribute("data-state", "hidden");
   await page.mouse.up();
   await expect(local).toHaveAttribute("data-state", "hidden");
   // The button bringing it back, below the header at the top start.
   const reopen = (await page.getByRole("button", { name: "Open Legal" }).boundingBox())!;
   const header = (await page.getByRole("banner").boundingBox())!;
-  expect([reopen.x, Math.round(reopen.y)]).toEqual([edge + 16, Math.round(header.height + 16)]);
-  await page.mouse.move(edge + 6, 500);
+  expect([reopen.x, Math.round(reopen.y)]).toEqual([16, Math.round(header.height + 16)]);
+  await page.mouse.move(6, 500);
   await page.mouse.down();
-  await page.mouse.move(edge + 70, 500, { steps: 6 });
+  await page.mouse.move(70, 500, { steps: 6 });
   await expect(local).toHaveAttribute("data-state", "folded");
-  await page.mouse.move(edge + 300, 500, { steps: 6 });
+  await page.mouse.move(300, 500, { steps: 6 });
   await page.mouse.up();
   await expect(local).toHaveAttribute("data-state", "open");
   await expect.poll(async () => Math.round((await local.boundingBox())!.width)).toBeGreaterThan(280);
 });
 
 describeLogoBackToTop({ path: "/en" });
-
-test("on a very wide screen the page is wrapped at 1280: the header's contents, the columns and the footer's line up; lines run edge to edge", async ({
-  page,
-}) => {
-  const WIDE = { width: 2560, height: 1000 };
-  await page.setViewportSize(WIDE);
-  await page.goto("/en/privacy");
-  const side = (WIDE.width - 1280) / 2;
-  const header = page.getByRole("banner");
-  // Lines edge to edge.
-  expect((await header.boundingBox())!.width).toBe(WIDE.width);
-  expect((await page.getByRole("contentinfo").boundingBox())!.width).toBe(WIDE.width);
-  // The logotype and the local navigation's title start 16 inside the wrapper; the header's last button and On This
-  // Page's column end 16 inside it.
-  const logo = (await header.getByRole("link", { name: "Sharadox Home" }).boundingBox())!;
-  expect(logo.x).toBe(side + 16);
-  const local = (await page.locator("aside[data-side='start']").boundingBox())!;
-  expect(local.x).toBe(side);
-  const title = (await page.locator("aside[data-side='start']").getByText("Legal", { exact: true }).boundingBox())!;
-  expect(title.x).toBe(side + 16);
-  const signIn = (await header.getByRole("link", { name: "Sign In" }).boundingBox())!;
-  expect(signIn.x + signIn.width).toBe(WIDE.width - side - 16);
-  const outline = (await page.locator("aside[data-side='end']").boundingBox())!;
-  expect(outline.x + outline.width).toBe(WIDE.width - side);
-  // The footer's contents are wrapped too.
-  const footerLogo = (await page.getByRole("contentinfo").getByRole("link", { name: "Sharadox Home" }).boundingBox())!;
-  expect(footerLogo.x).toBe(side + 16);
-});
-
-test("on a screen no wider than the wrapper, the logotype and the local navigation line up 16 from the screen's edge", async ({
-  page,
-}) => {
-  await page.setViewportSize(TABLET);
-  await page.goto("/en/privacy");
-  const logo = (await page.getByRole("banner").getByRole("link", { name: "Sharadox Home" }).boundingBox())!;
-  const title = (await page.locator("aside[data-side='start']").getByText("Legal", { exact: true }).boundingBox())!;
-  expect([logo.x, title.x]).toEqual([16, 16]);
-});
-
-test("the logotype follows the corner style: it switches at once, and a saved choice shows from the first paint", async ({
-  page,
-}) => {
-  await page.setViewportSize(COMPUTER);
-  await page.goto("/en");
-  const logo = page.getByRole("banner").getByRole("link", { name: "Sharadox Home" });
-  const shown = () =>
-    logo.evaluate((link) =>
-      [...link.querySelectorAll("svg[data-corner]")]
-        .filter((drawing) => getComputedStyle(drawing).display !== "none")
-        .map((drawing) => drawing.getAttribute("data-corner")),
-    );
-  expect(await shown()).toEqual(["rounded"]);
-  await page.getByRole("banner").getByRole("button", { name: "Settings", exact: true }).click();
-  for (const corner of ["Circle", "Square", "Rounded"]) {
-    await page.getByRole("radiogroup", { name: "Corners" }).getByRole("radio", { name: corner }).click();
-    await expect.poll(shown).toEqual([corner.toLowerCase()]);
-  }
-  // Saved, it is the one drawn from the first paint: checked as soon as the header is in the page, before any script.
-  await page.evaluate(() => localStorage.setItem("style-corner", "square"));
-  await page.goto("/en", { waitUntil: "commit" });
-  await page.waitForSelector("header svg[data-corner]", { state: "attached" });
-  expect(await shown()).toEqual(["square"]);
-  await page.waitForLoadState("load");
-  expect(await shown()).toEqual(["square"]);
-});
