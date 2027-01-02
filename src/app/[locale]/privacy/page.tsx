@@ -8,6 +8,9 @@ import { LAYOUT_STORAGE } from "@sharadox/sharadox-web-library/content/layout";
 import { SiteOutline } from "@sharadox/sharadox-web-library/component/site-outline";
 import { siteMetadata } from "@sharadox/sharadox-web-library/utility/site-metadata";
 
+// Only the languages (and pages) built: the locale layout leaves it to each segment.
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
   const locale = (await params).locale as Locale;
   const { title, description } = sitePage(locale, PRIVACY_PAGE.path)!;
