@@ -1,5 +1,7 @@
 import type { Browser, Page } from "@playwright/test";
-import { expect, settledNavigation, test } from "@sharadox/sharadox-web-application/app/_settled-page";
+import { PAGE_SETTLE } from "@sharadox/sharadox-web-application/app/_page-settle-option";
+import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { settledNavigation } from "@sharadox/test-web-library/page-settle";
 
 const COMPUTER = { width: 1440, height: 900 };
 const TABLET = { width: 1000, height: 800 };
@@ -27,7 +29,7 @@ async function pageAt(
     },
     { consent: CONSENT, storage: options.storage ?? {}, closed: options.announcement ? undefined : [SAMPLE] },
   );
-  return { context, page: settledNavigation(await context.newPage()) };
+  return { context, page: settledNavigation(await context.newPage(), PAGE_SETTLE) };
 }
 
 /** The red channel of every device pixel along a strip of the page (a row, or a column when it is taller). */
@@ -302,7 +304,7 @@ test("a hidden side column's button pops in and out, the same as the phone's but
   test.skip(testInfo.project.name === "phone", "The tablet's and computer's columns.");
   const context = await browser.newContext({ viewport: COMPUTER, reducedMotion: "no-preference" });
   await context.addInitScript((consent) => localStorage.setItem("consent", consent), CONSENT);
-  const page = settledNavigation(await context.newPage());
+  const page = settledNavigation(await context.newPage(), PAGE_SETTLE);
   await page.goto("/en/portfolio");
   const column = page.getByRole("complementary", { name: "Portfolio" });
   await column.getByRole("button", { name: "Hide" }).click();

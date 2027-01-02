@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, test } from "@sharadox/sharadox-web-application/app/_settled-page";
+import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 import { describeLogoBackToTop } from "@sharadox/test-web-library/logo-suite";
 
 // The one layout (owner's design, 2026-12-30): the header, the local navigation at the page's start, On This Page at
