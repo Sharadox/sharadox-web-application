@@ -1,4 +1,4 @@
-import { expect, test } from "@sharadox/sharadox-web-application/app/_settled-page";
+import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 import { BRAND_ICON } from "@sharadox/sharadox-web-application/content/static-file";
 
 // Every static file is served from /source/ (owner's rule, 2026-12-13): the site's own, and the brand's at their

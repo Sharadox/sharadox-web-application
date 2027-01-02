@@ -1,5 +1,7 @@
 import type { Page } from "@playwright/test";
-import { expect, settledNavigation, test } from "@sharadox/sharadox-web-application/app/_settled-page";
+import { PAGE_SETTLE } from "@sharadox/sharadox-web-application/app/_page-settle-option";
+import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { settledNavigation } from "@sharadox/test-web-library/page-settle";
 import { describeConsumerNotices } from "@sharadox/test-web-library/consumer-notice-suite";
 import { describeSocialImages } from "@sharadox/test-web-library/social-image-suite";
 import { SOCIAL_IMAGES } from "@sharadox/metadata-web-library/social-image";
@@ -114,7 +116,7 @@ async function pickLanguage(page: Page, name: string) {
 
 test("the language follows the browser until the visitor picks one, then is remembered", async ({ browser }) => {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, locale: "pt-PT" });
-  const page = settledNavigation(await context.newPage());
+  const page = settledNavigation(await context.newPage(), PAGE_SETTLE);
   const settled = { timeout: 15_000 };
   await page.goto("/");
   await expect(page).toHaveURL(/\/pt$/, settled);
@@ -129,7 +131,7 @@ test("the language follows the browser until the visitor picks one, then is reme
 
 test("the color starts on the system's, and the color and corners chosen are remembered", async ({ browser }) => {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, colorScheme: "dark" });
-  const page = settledNavigation(await context.newPage());
+  const page = settledNavigation(await context.newPage(), PAGE_SETTLE);
   const html = page.locator("html");
   await page.goto("/en");
   await expect(html).toHaveAttribute("data-style-color", "black");
@@ -232,7 +234,7 @@ test("the cookie panel only tells, once, and Cookie Settings shows the details, 
   browser,
 }) => {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
-  const page = settledNavigation(await context.newPage());
+  const page = settledNavigation(await context.newPage(), PAGE_SETTLE);
   await page.goto("/en");
   const panel = page.getByRole("dialog", { name: "Cookies" });
   await expect(panel.getByRole("button", { name: "Deny" })).toHaveCount(0);
