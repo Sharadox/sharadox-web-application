@@ -1,5 +1,5 @@
 import type { Browser, Page } from "@playwright/test";
-import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
+import { expect, settledNavigation, test } from "@sharadox/sharadox-web-application/app/_settled-page";
 
 const COMPUTER = { width: 1440, height: 900 };
 const TABLET = { width: 1000, height: 800 };
@@ -27,7 +27,7 @@ async function pageAt(
     },
     { consent: CONSENT, storage: options.storage ?? {}, closed: options.announcement ? undefined : [SAMPLE] },
   );
-  return { context, page: await context.newPage() };
+  return { context, page: settledNavigation(await context.newPage()) };
 }
 
 /** The red channel of every device pixel along a strip of the page (a row, or a column when it is taller). */
@@ -158,6 +158,8 @@ test("every dropdown opens 16 from its button, its box padded 8, its items 8 apa
     });
     expect(style, String(name)).toEqual({ padding: "8px", gap: "8px" });
     await page.keyboard.press("Escape");
+    // Gone before the next opens, so the next panel found is the next one's, never this one leaving.
+    await expect(page.locator("[data-floating-frame]")).toHaveCount(0);
   }
   await context.close();
 });
@@ -226,6 +228,7 @@ test("a first visit is Black and Rounded, the header staying as the page scrolls
   test.skip(testInfo.project.name === "phone", "One run covers it.");
   // Before any script runs, the server's page is already Black (no flash).
   const still = await browser.newContext({ viewport: COMPUTER, javaScriptEnabled: false, colorScheme: "light" });
+  // No script runs here, so nothing hydrates: a plain page.
   const quiet = await still.newPage();
   await quiet.goto("/en");
   const dark = await quiet.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -295,7 +298,7 @@ test("a hidden side column's button pops in and out, the same as the phone's but
   test.skip(testInfo.project.name === "phone", "The tablet's and computer's columns.");
   const context = await browser.newContext({ viewport: COMPUTER, reducedMotion: "no-preference" });
   await context.addInitScript((consent) => localStorage.setItem("consent", consent), CONSENT);
-  const page = await context.newPage();
+  const page = settledNavigation(await context.newPage());
   await page.goto("/en/portfolio");
   const column = page.getByRole("complementary", { name: "Portfolio" });
   await column.getByRole("button", { name: "Hide" }).click();
