@@ -12,14 +12,12 @@ import { StructuredData } from "@sharadox/sharadox-web-library/component/structu
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { SITE } from "@sharadox/sharadox-web-library/content/site";
 import { SLOGAN } from "@sharadox/sharadox-web-library/content/slogan";
-import { INTERFACE, SITE_STYLES } from "@sharadox/sharadox-web-library/content/interface";
-import { InterfaceStyle } from "@sharadox/sharadox-design-web-library/interface-style";
-import { SiteLayout } from "@sharadox/sharadox-web-library/component/site-layout";
+import { STYLES } from "@sharadox/sharadox-web-library/content/style";
+import { ApplicationFrame } from "@sharadox/sharadox-web-library/component/application-frame";
 import { separated } from "@sharadox/web-library/text/separated";
 import "@sharadox/sharadox-web-application/style/global/index.scss";
 
-// No `dynamicParams = false` here: it would bind every page under it, and the documentation's module pages are drawn
-// on request. Every other page and card sets it itself, so a language the site doesn't have is not found.
+export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.staticParams();
 export const viewport: Viewport = {
   themeColor: [
@@ -59,16 +57,15 @@ export default async function Layout({ children, params }: LayoutProps<"/[locale
       suppressHydrationWarning
     >
       <head>
-        <StyleScript configuration={SITE_STYLES} />
-        <InterfaceStyle configuration={INTERFACE} />
+        <StyleScript configuration={STYLES} />
         <LocaleTransitionStyle />
       </head>
       <body id="top">
         <StructuredData locale={locale} />
         {/* Every page scrolls smoothly, and its section links (SectionLink) glide through it. */}
         <SmoothScroll />
-        {/* The one layout (owner's design, 2026-12-30): header, page, footer; kept while the pages change. */}
-        <SiteLayout locale={locale}>{children as ReactNode}</SiteLayout>
+        {/* The bar's account pieces (the Avatar's menu, the bell, their notifications) in Sharadox's look. */}
+        <ApplicationFrame locale={locale}>{children as ReactNode}</ApplicationFrame>
       </body>
     </html>
   );

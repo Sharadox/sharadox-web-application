@@ -7,16 +7,15 @@ import { Hero } from "@sharadox/sharadox-web-library/component/hero";
 import { Marquee } from "@sharadox/sharadox-web-library/component/marquee";
 import { Portfolio } from "@sharadox/sharadox-web-library/component/portfolio";
 import { Process } from "@sharadox/sharadox-web-library/component/process";
+import { SectionIndicator } from "@sharadox/sharadox-web-library/component/section-indicator";
 import { ServiceIndex } from "@sharadox/sharadox-web-library/component/service-index";
 import { ServiceUnlisted } from "@sharadox/sharadox-web-library/component/service-unlisted";
 import { Services } from "@sharadox/sharadox-web-library/component/services";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
-import { ApplicationBody } from "@sharadox/sharadox-design-web-library/application-body";
-import { SiteOutline } from "@sharadox/sharadox-web-library/component/site-outline";
-import { homeOutline } from "@sharadox/sharadox-web-library/content/home-outline";
-
-// Only the languages (and pages) built: the locale layout leaves it to each segment.
-export const dynamicParams = false;
+import { siteAccount } from "@sharadox/sharadox-web-application/content/site-account";
+import { branchAddress } from "@sharadox/metadata-web-library/branch-address";
+import { SITE } from "@sharadox/sharadox-web-library/content/site";
+import { PageFrame } from "@sharadox/sharadox-web-library/component/page-frame";
 
 // The home page's metadata is the site's own (see the layout).
 export { generateMetadata } from "@sharadox/sharadox-web-application/app/[locale]/layout";
@@ -24,7 +23,11 @@ export { generateMetadata } from "@sharadox/sharadox-web-application/app/[locale
 export default async function Page({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
   return (
-    <ApplicationBody end={<SiteOutline locale={locale} items={homeOutline(locale)} />}>
+    <PageFrame
+      locale={locale}
+      {...siteAccount(locale, branchAddress(SITE.accountUrl))}
+      aside={<SectionIndicator locale={locale} />}
+    >
       <Hero locale={locale} />
       <ServiceIndex locale={locale} />
       <About locale={locale} />
@@ -36,6 +39,6 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
       <Process locale={locale} />
       <Faq locale={locale} />
       <Contact locale={locale} action={sendContact} />
-    </ApplicationBody>
+    </PageFrame>
   );
 }

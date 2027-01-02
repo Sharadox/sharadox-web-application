@@ -2,26 +2,6 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
-## 0.3.1
-
-The documentation at /documentation (owner's decisions, 2027-01-01): its overview, the design system moved from /design to /documentation/design with no redirect (its guide, each piece's API, its other modules), a page per public library and per module (each with its share card), every page in Markdown at <page>.md, listed in llms.txt and the sitemap. Design in the navigation leads to /documentation/design.
-
-## 0.3.0
-
-The one layout (owner's design, 2026-12-30) on every page: the header (global navigation, Settings, communications, Sign In to the new coming-soon page /<locale>/sign-in), the Portfolio's and the legal pages' local navigation, On This Page, and the full-width footer; a page of its own for the Portfolio (/<locale>/portfolio); the content as wide as the screen leaves it. The hidden account switch (src/content/site-account) is gone: nothing links to the account site.
-
-Its fourth round: the header waits for 16 pixels of travel before hiding or showing (no flicker while dragging the scrollbar), dropdowns point at their button, the phone's menu fills the screen under the header with full-width rows and Legal as a submenu, the menu button's bars swap to a cross, the communications count pops out at 0, sticky parts follow the header, the page's scrollbar keeps its room under the menu and dialogs, and everything floating is on the glassy surface.
-
-Its fifth round: the phone's menu and drawers fade in and out where they stand; a dropdown and its pointer come and go as one, growing out of the pointer's tip; every floating box (dropdowns, the communications panel, dialogs, drawers) sits on whole device pixels, so its line is as sharp on every side; each column is its own box (its line, then 16 of padding), the framed sections running between the column lines, which meet the header's and the footer's; the footer is one 1280 box with its own 16 of padding, like the header's row, its sections 16 apart. The framed pages keep their room above the words (`--page-top-room`, `--hero-top-room`). sharadox-design-web-library pinned to 0.3.0-development.218 and sharadox-web-library to 0.68.0-development.388.
-
-Its sixth round: the page's outer side lines show only while it doesn't touch the screen's edges (wider than 1280), the content has no side lines and each side column one on its content's side; an announcement bar over the header's row (one sample for review), closed with its X and remembered on the device; Communications' More is the same dropdown as the others; the side columns fold with a single chevron, hide with a cross and come back from three bars; a submenu goes back by an arrow before its name. sharadox-design-web-library pinned to 0.3.0-development.227 and sharadox-web-library to 0.68.0-development.392.
-
-Its third round: the 24px logotype following the corner style with no flash, and the wrapper back (1280): the header's and footer's contents and the side columns with the content lined up inside it, the lines still edge to edge.
-
-Its second round: the 32px logo, the header's sections 16 apart, dropdowns centered under their buttons, icon tips, Settings' icon choices and Hide Header on Scroll, Skip to Main Content, the brand-colored focus ring, side columns that snap open, folded or hidden as they are dragged and come back from the page's edge, and on phones fixed buttons below the header for both columns.
-
-Its seventh round: the header's Account button (its tip "Account") leads to /<locale>/account, which replaces /<locale>/sign-in (gone, with no redirect); the footer holds only the logotype, the legally required details and the years; a first visit is Black and Rounded with Hide Header on Scroll off; the design system at /<locale>/design (Design in the global navigation), with Geist Serif and Geist Pixel loaded there (geist 1.10); every dropdown 16 from its button, padded 8, its items 8 apart; communications as full-width buttons; the phone's menu and side columns over the whole screen on the header's own surface (sharadox-web-library 0.69, sharadox-design-web-library 0.4.1).
-
 ## 0.2.6
 
 The account is hidden for now (owner's decision, 2026-12-29): no Sign In, bell, Avatar or Account link on any page; ACCOUNT_SHOWN in src/content/site-account brings it back.

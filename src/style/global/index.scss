@@ -3,17 +3,10 @@
   --sans-serif: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --monospace: var(--font-geist-mono), ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* The one layout (owner's design, 2026-12-30): the content takes the whole width left beside its columns (no
-     reading width, no space outside the sections' rails), and its sections pad themselves 16 like every part of it. */
-  --gutter: 0px;
-  --padding: 16px;
-  --maximum-width: 100%;
-  /* The header sits above the page, never over it: no room kept for a fixed bar, and no reading width. */
-  --page-bar-room: 0px;
-  /* The framed sections start on the header's line (full bleed): the room above their words keeps the content's 16. */
-  --page-top-room: calc(16px + clamp(40px, 6vw, 72px));
-  --hero-top-room: 48px;
-  --reading-width: none;
+  /* Space outside the grid frame's side rails, and inside them. */
+  --gutter: clamp(12px, 3vw, 40px);
+  --padding: clamp(18px, 3.4vw, 48px);
+  --maximum-width: 1240px;
 }
 *,
 *::before,
@@ -23,7 +16,7 @@
 /* Every box starts centered: its text, its free space on both axes (flex, grid and block), and its items across the
    line (an icon beside a label sits on the label's middle). A component says so wherever it aligns otherwise (left,
    top, stretched), so a box that says nothing (a button, a chip, an icon in a circle) is always centered. Boxes still
-   fill their width by default: `justify-items: center` would shrink every block to its content. Zero specificity, so
+   fill their width by default: \`justify-items: center\` would shrink every block to its content. Zero specificity, so
    any component's own alignment wins. Other sites' components shown here (data-guest: a portfolio's live parts) keep
    their own defaults, so neither this nor the element styles below reach inside them. */
 :where(*, *::before, *::after):where(:not([data-guest] *, [data-guest] *::before, [data-guest] *::after)) {
@@ -65,17 +58,14 @@ body {
 main {
   overflow-x: clip;
 }
-/* Layered, so the interface pieces' own zero-weight defaults (a button's size and letters) win over them. */
-@layer reset {
-  a:where(:not([data-guest] *)) {
-    color: inherit;
-    text-decoration: none;
-  }
-  button:where(:not([data-guest] *)) {
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-  }
+a:where(:not([data-guest] *)) {
+  color: inherit;
+  text-decoration: none;
+}
+button:where(:not([data-guest] *)) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 :where(h1, h2, h3):where(:not([data-guest] *)) {
   margin: 0;
@@ -114,17 +104,4 @@ p:where(:not([data-guest] *)) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* What a client's live parts stick under (their own bar's height, `--bar-height`) is this site's header while it
-   shows, and the screen's top while it hides (`--application-header-offset`, set by the header). Weighed above the
-   showcase's own class. */
-main [data-guest] {
-  --bar-height: var(--application-header-offset, 65px);
-}
-
-/* sharadox.com's sections join into one grid frame, its side rails unbroken from one to the next: no space between
-   them in the content (the layout's 8 stays everywhere else). */
-main#content {
-  row-gap: 0;
 }
