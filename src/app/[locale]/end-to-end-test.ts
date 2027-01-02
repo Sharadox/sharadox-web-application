@@ -50,8 +50,24 @@ describeSearchEngine({
 const isOwnSegment = (path: string) =>
   [DESIGN.guide, ...Object.values(DESIGN.foundation)].some((page) => page.path === path);
 
+/** The documentation's module pages, drawn on request with their cards: one of each kind is checked, in each language. */
+const ON_REQUEST =
+  /^\/(en|pt)\/documentation\/(design\/(?!component\/|guide$|color$|font$|icon$|brand$)[^/]+|(?!design\/)[^/]+\/.+)$/;
+
 describeShareCards({
   origin: "https://sharadox.com",
+  pages: (paths) => {
+    const sampled = new Set<string>();
+    return paths.filter((path) => {
+      if (!ON_REQUEST.test(path)) return true;
+      // Its language, its library and its depth: one page of each.
+      const [, locale, , library] = path.split("/");
+      const kind = `${locale} ${library} ${path.split("/").length}`;
+      if (sampled.has(kind)) return false;
+      sampled.add(kind);
+      return true;
+    });
+  },
   // A dynamic segment's cards share one alt text (Next.js takes one per file): the portfolio's projects, the design
   // system's pieces and modules, and every library's pages.
   alt: (path) => {

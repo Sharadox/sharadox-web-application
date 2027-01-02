@@ -1,6 +1,8 @@
+import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { DESIGN_SOURCE } from "@sharadox/sharadox-web-library/content/design-source";
 import { documentationLibraries } from "@sharadox/sharadox-web-library/content/documentation";
 import { DOCUMENTATION_INDEX } from "@sharadox/sharadox-web-library/content/documentation-index";
+import type { DocumentationRepository } from "@sharadox/sharadox-web-library/content/documentation-root";
 
 /** The names of a library module's parts in its page's segments, one per folder: `component/about/feed` fills three. */
 export const MODULE_PARTS = ["first", "second", "third", "fourth"] as const;
@@ -44,4 +46,32 @@ export function documentationModuleParameters(route: DocumentationModuleRoute | 
       .filter((parts) => parts.length === depth)
       .map((parts) => ({ library, ...Object.fromEntries(parts.map((part, index) => [MODULE_PARTS[index]!, part])) })),
   );
+}
+
+/**
+ * Whether a design system module has a page of its own at `/documentation/design/<module>`: documented, and not a
+ * piece shown live (those have their component page), in a language the site has.
+ *
+ * @example
+ * isDesignModule("accordion"); // true
+ */
+export function isDesignModule(module: string, locale = LOCALES.defaultLocale as string): boolean {
+  return (
+    LOCALES.isLocale(locale) &&
+    documentationModuleParameters("/documentation/design/[module]").some((parameters) => parameters.module === module)
+  );
+}
+
+/**
+ * Whether an address's library has a section of its own at `/documentation/<library>`: a documented library other
+ * than the design system (whose section, `/documentation/design`, is its own segment), in a language the site has.
+ *
+ * @example
+ * isDocumentationLibrary("icon-web-library"); // true
+ */
+export function isDocumentationLibrary(
+  library: string,
+  locale = LOCALES.defaultLocale as string,
+): library is DocumentationRepository {
+  return LOCALES.isLocale(locale) && (documentationLibraries() as string[]).includes(library);
 }

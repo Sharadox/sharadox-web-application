@@ -3,6 +3,8 @@ import { sitePages } from "@sharadox/sharadox-web-library/content/page";
 import {
   DOCUMENTATION_MODULE_ROUTES,
   documentationModuleParameters,
+  isDesignModule,
+  isDocumentationLibrary,
 } from "@sharadox/sharadox-web-application/utility/documentation-parameter";
 
 test("the parameters of every module page a documentation segment draws, a segment per depth", () => {
@@ -35,4 +37,21 @@ test("every module page of sharadox.com's list is drawn by exactly one segment, 
     .filter((path) => !/^\/documentation\/design\/(component\/.+|guide|color|font|icon|brand)$/.test(path))
     .sort();
   expect(drawn).toEqual(listed);
+});
+
+test("a design module with a page of its own: not a piece shown live, not a foundation, and documented", () => {
+  expect(isDesignModule("accordion")).toBe(true);
+  expect(isDesignModule("button")).toBe(false);
+  expect(isDesignModule("color")).toBe(false);
+  expect(isDesignModule("missing")).toBe(false);
+  expect(isDesignModule("accordion", "report.pdf")).toBe(false);
+  expect(isDesignModule("accordion", "pt")).toBe(true);
+});
+
+test("a library with a section of its own: documented and public, never the design system (its section is static)", () => {
+  expect(isDocumentationLibrary("icon-web-library")).toBe(true);
+  expect(isDocumentationLibrary("design")).toBe(false);
+  expect(isDocumentationLibrary("sharadox-design-web-library")).toBe(false);
+  expect(isDocumentationLibrary("nothing")).toBe(false);
+  expect(isDocumentationLibrary("icon-web-library", "report.pdf")).toBe(false);
 });

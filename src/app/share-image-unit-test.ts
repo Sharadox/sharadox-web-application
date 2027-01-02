@@ -28,8 +28,15 @@ async function cardPages() {
   return pages.flat();
 }
 
-test("every page in the sitemap has its own share card, drawn at build time (Next.js's opengraph-image)", async () => {
+/** The documentation's module pages, whose pages and share cards are drawn on request (a deployment holds 15,000 files). */
+const ON_REQUEST =
+  /^\/(en|pt)\/documentation\/(design\/(?!component\/|guide$|color$|font$|icon$|brand$)[^/]+|(?!design\/)[^/]+\/.+)$/;
+
+test("every page in the sitemap has its own share card: drawn at build time (Next.js's opengraph-image), or on request for the documentation's modules", async () => {
   const cards = await cardPages();
-  expect(cards).toEqual(expect.arrayContaining(sitemap().map((entry) => new URL(entry.url).pathname)));
+  const pages = sitemap().map((entry) => new URL(entry.url).pathname);
+  expect(cards).toEqual(expect.arrayContaining(pages.filter((path) => !ON_REQUEST.test(path))));
+  expect(cards.filter((path) => ON_REQUEST.test(path))).toEqual([]);
   expect(new Set(cards).size).toBe(cards.length);
+  expect(pages.filter((path) => ON_REQUEST.test(path)).length).toBeGreaterThan(500);
 });
