@@ -9,6 +9,7 @@ import { describeSearchEngine } from "@sharadox/test-web-library/search-engine-s
 import { describeShareCards } from "@sharadox/test-web-library/share-card-suite";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { sitePage } from "@sharadox/sharadox-web-library/content/page";
+import { DESIGN } from "@sharadox/sharadox-web-library/content/design";
 import { PORTFOLIO } from "@sharadox/sharadox-web-library/content/portfolio";
 import { SITE } from "@sharadox/sharadox-web-library/content/site";
 
@@ -23,10 +24,15 @@ describeSearchEngine({
     { path: "/pt/privacy", language: "pt", heading: "Política de Privacidade" },
     { path: "/en/portfolio", language: "en", heading: "Work that speaks for itself." },
     { path: "/pt/account", language: "pt", heading: "Conta" },
-    { path: "/en/design", language: "en", heading: "Design" },
+    { path: "/en/documentation", language: "en", heading: "Documentation" },
+    { path: "/en/documentation/design", language: "en", heading: "Design" },
+    { path: "/pt/documentation/icon-web-library", language: "pt", heading: "@sharadox/icon-web-library" },
   ],
   routes: [
     "/llms.txt",
+    "/documentation.md",
+    "/documentation/design/component/button.md",
+    "/documentation/icon-web-library/icon.md",
     "/.well-known/security.txt",
     // Every app icon: the brand's generated files (the root ones copied into src/app, the others into public/source).
     "/icon.svg",
@@ -40,12 +46,21 @@ describeSearchEngine({
 
 // Every page's own card (its segment's opengraph-image), on the site's own address, its alt text the page's title in
 // English (Next.js takes one per file): the company's name on the home page, the portfolio's for its projects.
+/** The design system's pages with a segment of their own (its foundations and guide): their card's alt is their title. */
+const isOwnSegment = (path: string) =>
+  [DESIGN.guide, ...Object.values(DESIGN.foundation)].some((page) => page.path === path);
+
 describeShareCards({
   origin: "https://sharadox.com",
-  alt: (path) =>
-    path.startsWith(`${PORTFOLIO.path}/`)
-      ? translate(PORTFOLIO.pageTitle, "en")
-      : (sitePage("en", path)?.title ?? SITE.name),
+  // A dynamic segment's cards share one alt text (Next.js takes one per file): the portfolio's projects, the design
+  // system's pieces and modules, and every library's pages.
+  alt: (path) => {
+    if (path.startsWith(`${PORTFOLIO.path}/`)) return translate(PORTFOLIO.pageTitle, "en");
+    const page = sitePage("en", path);
+    if (/^\/documentation\/design\/(component\/|[^/]+$)/.test(path) && !isOwnSegment(path)) return "Sharadox Design";
+    if (/^\/documentation\/(?!design(\/|$))[^/]+/.test(path)) return "Sharadox Documentation";
+    return page?.title ?? SITE.name;
+  },
 });
 
 describeInstallability("/en");

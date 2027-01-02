@@ -1,0 +1,9 @@
+import { documentationLibraries, documentationLibraryPath } from "@sharadox/sharadox-web-library/content/documentation";
+import { pageShareCard } from "@sharadox/sharadox-web-application/utility/page-share-card";
+
+/** Each library's own share card, with its name, in each language. */
+const card = pageShareCard("/documentation/[library]", "Sharadox Documentation", (page) =>
+  documentationLibraries().some((library) => page.path === documentationLibraryPath(library)),
+);
+export const { size, contentType, alt, generateStaticParams } = card;
+export default card.image;

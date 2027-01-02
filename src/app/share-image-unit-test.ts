@@ -13,13 +13,15 @@ async function cardPages() {
   );
   const pages = await Promise.all(
     files.map(async (file) => {
-      const segment: { generateStaticParams(): Promise<Record<string, string>[]> } = await import(
+      const segment: { generateStaticParams(): Promise<Record<string, string | string[]>[]> } = await import(
         join(APPLICATION, file)
       );
       // Route groups, "(settings)", are no part of the address.
       const folder = dirname(file).replace(/\/?\([^)]+\)/g, "");
       return (await segment.generateStaticParams()).map(
-        (parameters) => `/${folder.replace(/\[([^\]]+)\]/g, (_, name: string) => parameters[name]!)}`,
+        // A catch-all, "[...module]", fills every part left.
+        (parameters) =>
+          `/${folder.replace(/\[(?:\.\.\.)?([^\]]+)\]/g, (_, name: string) => [parameters[name]!].flat().join("/"))}`,
       );
     }),
   );

@@ -10,7 +10,7 @@ for (const [path, style, name] of [
   ["/en", "white", "home-en-white"],
   ["/en/portfolio", undefined, "portfolio-en"],
   ["/en/account", undefined, "account-en"],
-  ["/en/design", undefined, "design-en"],
+  ["/en/documentation/design", undefined, "design-en"],
   ["/pt/license", undefined, "license-pt"],
   ["/en/off-the-map", undefined, "not-found-en"],
 ] as const) {
