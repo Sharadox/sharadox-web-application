@@ -5,8 +5,6 @@ import { settledNavigation } from "@sharadox/test-web-library/page-settle";
 import { describeConsumerNotices } from "@sharadox/test-web-library/consumer-notice-suite";
 import { describeSocialImages } from "@sharadox/test-web-library/social-image-suite";
 import { SOCIAL_IMAGES } from "@sharadox/metadata-web-library/social-image";
-import { branchAddress } from "@sharadox/metadata-web-library/branch-address";
-import { buildEnvironment } from "@sharadox/playwright-configuration-web-library/build-environment";
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { describeInstallability } from "@sharadox/test-web-library/installability-suite";
 import { describeSearchEngine } from "@sharadox/test-web-library/search-engine-suite";
@@ -17,14 +15,8 @@ import { DESIGN } from "@sharadox/sharadox-web-library/content/design";
 import { PORTFOLIO } from "@sharadox/sharadox-web-library/content/portfolio";
 import { SITE } from "@sharadox/sharadox-web-library/content/site";
 
-/**
- * The address the tested build's pages name: sharadox.com, or on a preview its branch's own (continuous integration
- * tests the very build it deploys).
- */
-const ORIGIN = branchAddress("https://sharadox.com", buildEnvironment());
-
 describeSearchEngine({
-  origin: ORIGIN,
+  origin: "https://sharadox.com",
   structuredDataTypes: ["Organization", "WebSite"],
   pages: [
     { path: "/en", language: "en", heading: "Technologies" },
@@ -65,7 +57,7 @@ const ON_REQUEST =
   /^\/(en|pt)\/documentation\/(design\/(?!component\/|guide$|color$|font$|icon$|brand$)[^/]+|(?!design\/)[^/]+\/.+)$/;
 
 describeShareCards({
-  origin: ORIGIN,
+  origin: "https://sharadox.com",
   pages: (paths) => {
     const sampled = new Set<string>();
     return paths.filter((path) => {
