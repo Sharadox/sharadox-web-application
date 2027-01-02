@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - uses: Sharadox/git-hub-action-library/branch-domain@f84984a1d35e4ef127fe49021ebab1c577d06f19
+      - uses: Sharadox/git-hub-action-library/branch-domain@6d84419e13cc03ed8c1acb74d0f1efea892bac0a
         with:
           base-domain: ${{ vars.BASE_DOMAIN }}
           vercel-project-id: ${{ vars.VERCEL_PROJECT_ID }}
