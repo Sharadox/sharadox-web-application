@@ -15,9 +15,6 @@ import { ApplicationBody } from "@sharadox/sharadox-design-web-library/applicati
 import { SiteOutline } from "@sharadox/sharadox-web-library/component/site-outline";
 import { homeOutline } from "@sharadox/sharadox-web-library/content/home-outline";
 
-// Only the languages (and pages) built: the locale layout leaves it to each segment.
-export const dynamicParams = false;
-
 // The home page's metadata is the site's own (see the layout).
 export { generateMetadata } from "@sharadox/sharadox-web-application/app/[locale]/layout";
 

@@ -2,10 +2,6 @@
 
 What changed in each version of `@sharadox/sharadox-web-application`, newest first.
 
-## 0.3.1
-
-The documentation at /documentation (owner's decisions, 2027-01-01): its overview, the design system moved from /design to /documentation/design with no redirect (its guide, each piece's API, its other modules), a page per public library and per module (each with its share card), every page in Markdown at <page>.md, listed in llms.txt and the sitemap. Design in the navigation leads to /documentation/design.
-
 ## 0.3.0
 
 The one layout (owner's design, 2026-12-30) on every page: the header (global navigation, Settings, communications, Sign In to the new coming-soon page /<locale>/sign-in), the Portfolio's and the legal pages' local navigation, On This Page, and the full-width footer; a page of its own for the Portfolio (/<locale>/portfolio); the content as wide as the screen leaves it. The hidden account switch (src/content/site-account) is gone: nothing links to the account site.

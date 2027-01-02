@@ -11,12 +11,9 @@ for (const path of [
   "/en/license",
   "/en/portfolio",
   "/en/account",
-  "/en/documentation",
-  "/en/documentation/design",
-  "/en/documentation/design/font",
-  "/en/documentation/design/component/communication-menu",
-  "/en/documentation/icon-web-library",
-  "/en/documentation/icon-web-library/icon",
+  "/en/design",
+  "/en/design/font",
+  "/en/design/component/communication-menu",
 ])
   for (const scheme of ["dark", "light"] as const)
     test(`${path} passes the accessibility checks in the ${scheme} style`, async ({ page }) => {

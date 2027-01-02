@@ -18,8 +18,7 @@ import { SiteLayout } from "@sharadox/sharadox-web-library/component/site-layout
 import { separated } from "@sharadox/web-library/text/separated";
 import "@sharadox/sharadox-web-application/style/global/index.scss";
 
-// No `dynamicParams = false` here: it would bind every page under it, and the documentation's module pages are drawn
-// on request. Every other page and card sets it itself, so a language the site doesn't have is not found.
+export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.staticParams();
 export const viewport: Viewport = {
   themeColor: [

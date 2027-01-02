@@ -311,66 +311,32 @@ test("a hidden side column's button pops in and out, the same as the phone's but
   await context.close();
 });
 
-test("the design system at /documentation/design: Design in the global navigation, the documentation's local navigation, and a page for every piece with its API", async ({
+test("the design system at /design: Design in the global navigation, its local navigation, and a page for every piece", async ({
   browser,
 }, testInfo) => {
   test.skip(testInfo.project.name === "phone", "The computer's columns.");
   const { context, page } = await pageAt(browser, COMPUTER);
   await page.goto("/en");
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Design" }).click();
-  await expect(page).toHaveURL(/\/en\/documentation\/design$/);
+  await expect(page).toHaveURL(/\/en\/design$/);
   await expect(page.getByRole("heading", { level: 1, name: "Design" })).toBeVisible();
-  const local = page.getByRole("navigation", { name: "Documentation" });
+  const local = page.getByRole("navigation", { name: "Design" });
   await expect(local.getByRole("link", { name: "Fonts" })).toBeVisible();
   await page.getByRole("link", { name: "Screen Panel" }).first().click();
-  await expect(page).toHaveURL(/\/en\/documentation\/design\/component\/screen-panel$/);
+  await expect(page).toHaveURL(/\/en\/design\/component\/screen-panel$/);
   await expect(page.getByRole("heading", { level: 1, name: "Screen Panel" })).toBeVisible();
   await expect(page.locator("[data-design-example=screen-panel]")).toBeVisible();
-  // Its API, written from the JSDoc, under the live example.
-  await expect(page.getByRole("heading", { level: 2, name: "API" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 3, name: "ScreenPanel", exact: true })).toBeVisible();
   // Built from: each part a link to its own page.
   const parts = page.getByRole("heading", { level: 2, name: "Built From" }).locator("xpath=..");
   await parts.getByRole("link", { name: "Presence" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Presence" })).toBeVisible();
   // The four fonts, each set in its own.
-  await page.goto("/en/documentation/design/font");
+  await page.goto("/en/design/font");
   const families = await page
     .locator("[data-design-font]")
     .evaluateAll((all) => all.map((each) => getComputedStyle(each).fontFamily));
   expect(families).toHaveLength(4);
   for (const [index, name] of ["Geist", "Geist Mono", "Geist Serif", "Geist Pixel"].entries())
     expect(families[index], name).toMatch(new RegExp(name.replace(" ", ".?"), "i"));
-  await context.close();
-});
-
-test("the documentation at /documentation: the design system first, then each library, its modules' reference and every page in Markdown", async ({
-  browser,
-  request,
-}, testInfo) => {
-  test.skip(testInfo.project.name === "phone", "The computer's columns.");
-  const { context, page } = await pageAt(browser, COMPUTER);
-  await page.goto("/en/documentation");
-  await expect(page.getByRole("heading", { level: 1, name: "Documentation" })).toBeVisible();
-  await page.getByRole("main").getByRole("link", { name: "icon-web-library" }).click();
-  await expect(page).toHaveURL(/\/en\/documentation\/icon-web-library$/);
-  await expect(page.getByRole("heading", { level: 1, name: "@sharadox/icon-web-library" })).toBeVisible();
-  await page.getByRole("main").getByRole("link", { name: "icon", exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/documentation\/icon-web-library\/icon$/);
-  await expect(page.getByRole("heading", { level: 2, name: "Icon", exact: true })).toBeVisible();
-  // On This Page lists its exports.
-  await expect(
-    page.getByRole("complementary", { name: "On This Page" }).getByRole("link", { name: "Icon", exact: true }),
-  ).toBeVisible();
-  // Every page in Markdown for AI assistants, listed in llms.txt.
-  const markdown = await request.get("/documentation/icon-web-library/icon.md");
-  expect(markdown.status()).toBe(200);
-  expect(markdown.headers()["content-type"]).toContain("text/markdown");
-  expect(await markdown.text()).toMatch(/^# @sharadox\/icon-web-library\/icon\n\n> /);
-  expect(await (await request.get("/llms.txt")).text()).toContain(
-    "https://sharadox.com/documentation/icon-web-library/icon.md",
-  );
-  // The old address is gone, with no redirect of its own.
-  expect((await request.get("/en/design", { maxRedirects: 0 })).status()).toBe(404);
   await context.close();
 });
