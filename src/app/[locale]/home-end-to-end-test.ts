@@ -1,4 +1,4 @@
-import { expect, test } from "@sharadox/sharadox-web-application/app/_settled-page";
+import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 
 test("a service card button opens the form with its choice ticked", async ({ page }) => {
   await page.goto("/en#services");
