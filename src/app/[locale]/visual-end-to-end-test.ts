@@ -1,16 +1,15 @@
 import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 import { prepareVisualSnapshot } from "@sharadox/test-web-library/visual-snapshot";
 
-// The one layout (owner's design, 2026-12-30): the default styles (Black; rounded corners) in both languages, White once
-// (as a visitor who picked it), the Portfolio with its local navigation, the license page, the Account page, the design
-// system's overview and the 404.
+// The one layout (owner's design, 2026-12-30): the default styles (the system's color, light here; rounded corners) in
+// both languages, Black once (as a visitor who picked it), the Portfolio with its local navigation, the license page,
+// the sign-in page and the 404.
 for (const [path, style, name] of [
   ["/en", undefined, "home-en"],
   ["/pt", undefined, "home-pt"],
-  ["/en", "white", "home-en-white"],
+  ["/en", "black", "home-en-black"],
   ["/en/portfolio", undefined, "portfolio-en"],
-  ["/en/account", undefined, "account-en"],
-  ["/en/design", undefined, "design-en"],
+  ["/en/sign-in", undefined, "sign-in-en"],
   ["/pt/license", undefined, "license-pt"],
   ["/en/off-the-map", undefined, "not-found-en"],
 ] as const) {

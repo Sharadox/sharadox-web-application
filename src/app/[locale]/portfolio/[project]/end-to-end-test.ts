@@ -154,7 +154,7 @@ test("every page, the Portfolio's too, carries the plain Sharadox logotype, 24 p
     "/en",
     "/en/license",
     "/en/privacy",
-    "/en/account",
+    "/en/sign-in",
   ]) {
     await page.goto(path);
     const logo = page.locator("header").first().getByRole("link", { name: "Sharadox Home", exact: true });

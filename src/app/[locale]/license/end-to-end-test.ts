@@ -2,12 +2,7 @@ import { expect, test } from "@sharadox/test-web-library/end-to-end-test";
 
 test("the license page shows the Portuguese original and the English translation", async ({ page, request }) => {
   await page.goto("/pt");
-  // The header's Legal dropdown leads there (the footer holds only what the header doesn't).
-  // On a phone, in the menu.
-  const menu = page.getByRole("button", { name: "Abrir o Menu" });
-  if (await menu.isVisible()) await menu.click();
-  await page.getByRole("banner").getByRole("button", { name: "Legal", exact: true }).click();
-  await page.getByRole("link", { name: "Licença" }).first().click();
+  await page.getByRole("contentinfo").getByRole("link", { name: "Licença" }).click();
   await expect(page).toHaveURL(/\/pt\/license$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Licença de Código Verificável Sharadox");
   await page.getByRole("banner").getByRole("button", { name: "Definições" }).click();

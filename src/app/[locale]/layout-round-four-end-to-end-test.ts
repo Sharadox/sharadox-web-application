@@ -118,33 +118,24 @@ test("the pointer's tip follows the corner style: sharp square, a little rounded
   await page.setViewportSize(COMPUTER);
   await page.goto("/en/privacy");
   await page.waitForLoadState("load");
-  for (const [corner, tip] of [
-    ["Square", "0px"],
-    ["Rounded", "2px"],
-    ["Circle", "4px"],
-  ] as const) {
-    const settings = page.getByRole("banner").getByRole("button", { name: "Settings", exact: true });
-    await settings.click();
+  const tips: Record<string, string> = {};
+  for (const corner of ["Square", "Rounded", "Circle"]) {
+    await page.getByRole("banner").getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("radiogroup", { name: "Corners" }).getByRole("radio", { name: corner }).click();
     // The pointer follows on its next frame.
-    await expect
-      .poll(
-        () =>
-          page.evaluate(
-            () =>
-              getComputedStyle(
-                document.querySelector("[data-floating-frame]:not([data-leaving]) > [data-floating-pointer] > span")!,
-              ).borderTopLeftRadius,
-          ),
-        { message: corner },
-      )
-      .toBe(tip);
+    await page.waitForTimeout(100);
+    tips[corner] = await page.evaluate(
+      () =>
+        getComputedStyle(
+          document.querySelector("[data-floating-frame]:not([data-leaving]) > [data-floating-pointer] > span")!,
+        ).borderTopLeftRadius,
+    );
     await page.keyboard.press("Escape");
-    await expect(settings).toHaveAttribute("aria-expanded", "false");
   }
+  expect(tips).toEqual({ Square: "0px", Rounded: "2px", Circle: "4px" });
 });
 
-test("everything floating is on the glassy surface: the dropdowns, the phone menu, its full-screen panels and a dialog's backdrop, its box outlined", async ({
+test("everything floating is on the glassy surface: the dropdowns, the phone menu, its drawers and a dialog's backdrop, its box outlined", async ({
   page,
 }) => {
   // Its background and its blur (or its backdrop's).
@@ -172,22 +163,15 @@ test("everything floating is on the glassy surface: the dropdowns, the phone men
   expect(await dialog.evaluate(surface, "::backdrop")).toEqual(glass);
   expect(await dialog.evaluate((element) => element.firstElementChild!.getAttribute("data-variant"))).toBe("outlined");
   await page.keyboard.press("Escape");
-  // The phone's menu and a side column, over the whole screen: on the header's own surface, spread over it.
+  // The phone's menu and a side column's drawer.
   await page.setViewportSize(PHONE);
   await page.goto("/en/privacy");
   await page.waitForLoadState("load");
-  const header = page.getByRole("banner");
   await page.getByRole("button", { name: "Open the Menu" }).click();
-  expect(await header.evaluate(surface, "::before")).toEqual(glass);
-  await expect
-    .poll(() => header.evaluate((element) => getComputedStyle(element, "::before").height))
-    .toBe(`${PHONE.height}px`);
+  expect(await page.locator("header [id]:has(> nav)").evaluate(surface, null)).toEqual(glass);
   await page.getByRole("button", { name: "Close the Menu" }).click();
   await page.getByRole("button", { name: "Open On This Page" }).click();
-  await expect(page.getByRole("dialog", { name: "On This Page" })).toBeVisible();
-  await expect
-    .poll(() => header.evaluate((element) => getComputedStyle(element, "::before").height))
-    .toBe(`${PHONE.height}px`);
+  expect(await page.locator("dialog[open]").evaluate(surface, "::backdrop")).toEqual(glass);
 });
 
 test("the phone's menu fills the screen under the header, its rows as wide as it, Legal a submenu with a way back", async ({

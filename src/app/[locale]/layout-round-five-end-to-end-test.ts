@@ -15,7 +15,7 @@ const PAGES = [
   "/en/portfolio/luis-pires-decor",
   "/en/privacy",
   "/en/license",
-  "/en/account",
+  "/en/sign-in",
   "/en/nothing-here",
 ];
 
@@ -59,8 +59,6 @@ const whole = (values: number[]) => values.every((value) => Math.abs(value - Mat
 test("every floating box sits on whole device pixels, its line as wide on every side, on normal and dense screens", async ({
   browser,
 }) => {
-  // Two densities, three corner styles, four sizes, every dropdown: longer than one page's test.
-  test.setTimeout(300_000);
   for (const density of [1, 2]) {
     for (const corner of ["square", "rounded", "circle"]) {
       const { context, page } = await pageAt(browser, density, corner);
@@ -84,7 +82,7 @@ test("every floating box sits on whole device pixels, its line as wide on every 
           await page.keyboard.press("Escape");
         }
       }
-      // A dialog (Delete All's question) and a phone's side column panel.
+      // A dialog (Delete All's question) and a phone's drawer.
       await page.setViewportSize(COMPUTER);
       await page.goto("/en");
       await page.waitForLoadState("load");
@@ -108,9 +106,8 @@ test("every floating box sits on whole device pixels, its line as wide on every 
       await page.waitForLoadState("load");
       await page.getByRole("button", { name: "Open On This Page" }).click();
       await page.waitForTimeout(400);
-      // A side column's panel, over the whole screen.
-      const drawer = await floatingBox(page, "[role=dialog][aria-label='On This Page']");
-      expect(whole(drawer.device), `panel at density ${density}: ${drawer.device.join(", ")}`).toBe(true);
+      const drawer = await floatingBox(page, "dialog[open]");
+      expect(whole(drawer.device), `drawer at density ${density}: ${drawer.device.join(", ")}`).toBe(true);
       await context.close();
     }
   }
@@ -221,7 +218,7 @@ test("the content is a box like each column: its lines, then 16 of padding; fram
 }) => {
   for (const viewport of [COMPUTER, TABLET, PHONE]) {
     await page.setViewportSize(viewport);
-    for (const path of ["/en", "/en/privacy", "/en/portfolio", "/en/nothing-here", "/en/account"]) {
+    for (const path of ["/en", "/en/privacy", "/en/portfolio", "/en/nothing-here", "/en/sign-in"]) {
       await page.goto(path);
       await page.waitForLoadState("load");
       const at = `${path} at ${viewport.width}`;
@@ -279,9 +276,7 @@ test("the footer is built as the header is: one box, 1280 at most, its own 16 of
   }
 });
 
-test("the phone's menu and a side column's full-screen panel fade in and out where they stand, never sliding", async ({
-  page,
-}) => {
+test("the phone's menu and its drawers fade in and out where they stand, never sliding", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (const viewport of [PHONE, SMALLEST, PHONE_SIDEWAYS]) {
     await page.setViewportSize(viewport);
@@ -317,9 +312,9 @@ test("the phone's menu and a side column's full-screen panel fade in and out whe
     await page.getByRole("button", { name: "Close the Menu" }).click();
     await expect(page.locator("header [id][data-leaving]")).toHaveCount(1);
     await expect(page.locator("header [id]:has(> nav)")).toHaveCount(0);
-    // A side column's panel over the whole screen.
+    // A side column's drawer.
     await page.getByRole("button", { name: "Open On This Page" }).click();
-    const drawer = await halfway("[role=dialog][aria-label='On This Page']");
+    const drawer = await halfway("dialog[open]");
     expect(
       drawer.some((each) => Number(each.opacity) < 1),
       at,
