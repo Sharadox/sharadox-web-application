@@ -31,7 +31,7 @@ jobs:
           turborepo-remote-cache-signature-key: ${{ secrets.TURBOREPO_REMOTE_CACHE_SIGNATURE_KEY }}
   deploy:
     name: Deploy
-    if: github.event_name != 'pull_request' && github.ref_name != 'index' && !startsWith(github.ref_name, 'dependabot/') && vars.DEPLOYMENT_PAUSED != 'true'
+    if: github.event_name != 'pull_request' && github.ref_name != 'index' && !startsWith(github.ref_name, 'dependabot/') && vars.VERCEL_PROJECT_ID != '' && vars.DEPLOYMENT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -46,7 +46,7 @@ jobs:
   deploy-production:
     name: Deploy to production
     needs: verify
-    if: github.event_name != 'pull_request' && github.ref_name == 'index' && vars.DEPLOYMENT_PAUSED != 'true'
+    if: github.event_name != 'pull_request' && github.ref_name == 'index' && vars.VERCEL_PROJECT_ID != '' && vars.DEPLOYMENT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
