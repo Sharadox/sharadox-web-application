@@ -57,9 +57,13 @@ async function pixels(page: Page, clip: { x: number; y: number; width: number; h
  * what is inside the box and what is outside it (a crisp line is exactly one, as dark on every side).
  */
 async function lineProfile(page: Page, selector: string, contents = `${selector} > *`) {
-  // Only the lines: what the box holds and the page around it hidden, so no words sit where its edges are read.
+  // Only the lines: what the box holds and the page around it hidden, so no words sit where its edges are read. With no
+  // transitions: reduced motion gives every property a 0.01ms transition, so `visibility` (and every descendant's,
+  // inherited) would turn hidden only on the frame after the first screenshot, which then still showed the On This Page
+  // column's words beside the Settings dropdown's left line.
   const hidden = await page.addStyleTag({
-    content: `${contents}, main, footer, aside { visibility: hidden !important; }`,
+    content: `${contents}, main, footer, aside { visibility: hidden !important; }
+      *, *::before, *::after { transition: none !important; }`,
   });
   const box = (await page.locator(selector).boundingBox())!;
   const scale = await page.evaluate(() => devicePixelRatio);
