@@ -390,7 +390,7 @@ test("the header's sections sit 16 apart, its dropdowns centered under their but
   const legal = header.getByRole("button", { name: "Legal" });
   const trigger = (await legal.boundingBox())!;
   await legal.click();
-  const panel = (await page.locator("[popover]:popover-open > [role=dialog]").first().boundingBox())!;
+  const panel = (await page.locator("[popover][role=dialog]:popover-open").first().boundingBox())!;
   expect(Math.abs(panel.x + panel.width / 2 - (trigger.x + trigger.width / 2))).toBeLessThanOrEqual(1);
   expect(Math.abs(panel.y - (trigger.y + trigger.height + 16))).toBeLessThanOrEqual(1);
   expect(panel.y).toBeGreaterThanOrEqual(bottom.y + bottom.height - 2);
